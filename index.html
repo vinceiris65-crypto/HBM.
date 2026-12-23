@@ -1,0 +1,3762 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+  <title>HBM — Happy Birthday</title>
+  <meta name="description" content="HBM — A luxury interactive birthday experience crafted with best wishes from Shah Fahad for 07 January 2009.">
+  <meta name="theme-color" content="#0d0924">
+  <meta name="background-color" content="#06040e">
+  <meta name="color-scheme" content="dark">
+
+  <!-- PWA & Android/iOS Standalone Meta -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="HBM">
+  <meta name="application-name" content="HBM">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Icons & Manifest (All Root-Level, Zero Subfolders) -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <!-- Open Graph / Sharing -->
+  <meta property="og:title" content="HBM — A Special Day Is Here">
+  <meta property="og:description" content="An interactive luxury birthday celebration crafted with best wishes from Shah Fahad.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/icon-512.png">
+
+  <style>
+    /* =====================================================================
+     * 1. DESIGN SYSTEM TOKENS
+     * ===================================================================== */
+    :root {
+      --bg-obsidian: #05030b;
+      --bg-midnight: #0c0720;
+      --bg-navy: #0a1030;
+      --bg-purple: #1b0e3f;
+
+      --gold-100: #fff7dc;
+      --gold-300: #f6d784;
+      --gold-500: #d9a13b;
+      --gold-glow: rgba(246, 215, 132, 0.36);
+
+      --pink-200: #fbcfe8;
+      --pink-400: #f472b6;
+      --pink-500: #ec4899;
+      --pink-glow: rgba(244, 114, 182, 0.34);
+
+      --lav-200: #ddd6fe;
+      --lav-400: #a78bfa;
+      --lav-500: #8b5cf6;
+      --lav-glow: rgba(167, 139, 250, 0.32);
+
+      --text-primary: #faf8ff;
+      --text-secondary: rgba(235, 229, 255, 0.78);
+      --text-muted: rgba(212, 204, 240, 0.56);
+
+      --glass-bg: rgba(18, 12, 42, 0.58);
+      --glass-bg-strong: rgba(14, 9, 34, 0.84);
+      --glass-border: rgba(255, 244, 214, 0.14);
+      --glass-border-gold: rgba(246, 215, 132, 0.32);
+
+      --shadow-luxury: 0 22px 60px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      --shadow-glow-gold: 0 12px 36px rgba(217, 161, 59, 0.28);
+
+      --font-display: 'Didot', 'Bodoni MT', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+
+      --topbar-h: 64px;
+      --bottomnav-h: 72px;
+
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-pill: 999px;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* =====================================================================
+     * 2. RESET & BASE LAYOUT
+     * ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse 85% 55% at 18% 8%, rgba(139, 92, 246, 0.26), transparent 62%),
+        radial-gradient(ellipse 70% 50% at 88% 18%, rgba(236, 72, 153, 0.18), transparent 60%),
+        radial-gradient(ellipse 90% 60% at 50% 95%, rgba(217, 161, 59, 0.12), transparent 65%),
+        linear-gradient(165deg, #0b0620 0%, #060410 46%, #090b24 100%);
+      color: var(--text-primary);
+      line-height: 1.55;
+      overscroll-behavior-y: none;
+    }
+
+    body.lock-scroll {
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      background: none;
+      padding: 0;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--gold-300);
+      outline-offset: 3px;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Ambient Starfield & Burst Canvas (fixed behind content) */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Soft Moving Aurora Orbs */
+    .aurora-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: 0.42;
+      will-change: transform;
+      animation: driftOrb 18s ease-in-out infinite alternate;
+    }
+
+    .aurora-orb--purple {
+      width: 62vw;
+      height: 62vw;
+      max-width: 560px;
+      max-height: 560px;
+      top: -14%;
+      left: -14%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.52), transparent 68%);
+    }
+
+    .aurora-orb--pink {
+      width: 54vw;
+      height: 54vw;
+      max-width: 480px;
+      max-height: 480px;
+      bottom: -8%;
+      right: -12%;
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.42), transparent 68%);
+      animation-duration: 22s;
+      animation-direction: alternate-reverse;
+    }
+
+    .aurora-orb--gold {
+      width: 44vw;
+      height: 44vw;
+      max-width: 390px;
+      max-height: 390px;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(246, 215, 132, 0.2), transparent 68%);
+      animation: pulseOrb 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftOrb {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(28px, 34px, 0) scale(1.1); }
+    }
+
+    @keyframes pulseOrb {
+      from { transform: translate(-50%, -50%) scale(0.92); opacity: 0.28; }
+      to { transform: translate(-50%, -50%) scale(1.12); opacity: 0.46; }
+    }
+
+    /* Animated Gradient Text Helper */
+    .gradient-text {
+      background: linear-gradient(120deg, var(--gold-100) 0%, var(--gold-300) 28%, var(--pink-200) 56%, var(--lav-200) 78%, var(--gold-100) 100%);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 7s linear infinite;
+    }
+
+    .gold-text {
+      background: linear-gradient(180deg, #fff9e3 0%, #f6d784 48%, #c98e2c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @keyframes shimmerText {
+      to { background-position: 240% center; }
+    }
+
+    /* Shared Brand Crest Wrapper */
+    .brand-crest {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+     * 3. CINEMATIC OPENING SCREEN (Gated Surprise Reveal)
+     * ===================================================================== */
+    #opening-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(28px + var(--safe-top)) calc(22px + var(--safe-right)) calc(32px + var(--safe-bottom)) calc(22px + var(--safe-left));
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(44, 21, 96, 0.72), rgba(7, 4, 18, 0.94) 68%),
+        linear-gradient(180deg, #0b0520 0%, #05030b 100%);
+      transition: opacity 0.85s var(--ease-out-expo), transform 0.9s var(--ease-out-expo), visibility 0.85s;
+      overflow: hidden;
+    }
+
+    #opening-screen.is-leaving {
+      opacity: 0;
+      transform: scale(1.12);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #opening-screen.is-hidden {
+      display: none;
+    }
+
+    .opening-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 440px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .opening-crest-wrap {
+      position: relative;
+      width: 172px;
+      height: 172px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 4px;
+      animation: floatCrest 5.2s ease-in-out infinite;
+    }
+
+    .opening-crest-wrap::before,
+    .opening-crest-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 215, 132, 0.22);
+      animation: orbitPulse 4.2s ease-in-out infinite;
+    }
+
+    .opening-crest-wrap::after {
+      inset: -28px;
+      border-color: rgba(244, 114, 182, 0.14);
+      animation-delay: -2.1s;
+    }
+
+    .opening-crest-svg {
+      width: 168px;
+      height: 168px;
+      filter: drop-shadow(0 18px 42px rgba(246, 215, 132, 0.25)) drop-shadow(0 0 28px rgba(167, 139, 250, 0.22));
+      transition: transform 0.7s var(--ease-out-expo), filter 0.7s;
+    }
+
+    #opening-screen.is-bursting .opening-crest-svg {
+      transform: scale(1.18);
+      filter: drop-shadow(0 0 46px rgba(255, 240, 194, 0.72)) drop-shadow(0 0 70px rgba(244, 114, 182, 0.52));
+    }
+
+    @keyframes floatCrest {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @keyframes orbitPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.35; }
+      50% { transform: scale(1.06); opacity: 0.85; }
+    }
+
+    .opening-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(246, 215, 132, 0.28);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-100);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: fadeRise 0.9s var(--ease-out-expo) both;
+    }
+
+    .opening-date-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pink-400);
+      box-shadow: 0 0 10px var(--pink-400);
+    }
+
+    .opening-kicker {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 6.2vw, 2.25rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      line-height: 1.24;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      animation: fadeRise 1s 0.12s var(--ease-out-expo) both;
+    }
+
+    .opening-brand {
+      margin: -6px 0 0;
+      font-family: var(--font-display);
+      font-size: clamp(3.3rem, 15vw, 5.2rem);
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-indent: 0.28em;
+      line-height: 1;
+      text-shadow: 0 10px 40px rgba(246, 215, 132, 0.24);
+      animation: fadeRise 1s 0.2s var(--ease-out-expo) both;
+    }
+
+    .opening-sub {
+      margin: 0;
+      max-width: 320px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      animation: fadeRise 1s 0.28s var(--ease-out-expo) both;
+    }
+
+    .btn-luxury {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      min-height: 54px;
+      padding: 0 30px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #170d02;
+      background: linear-gradient(125deg, #fff5d1 0%, #f6d784 35%, #e6b252 68%, #fae09a 100%);
+      background-size: 220% auto;
+      box-shadow: 0 14px 36px rgba(217, 161, 59, 0.36), 0 0 0 1px rgba(255, 255, 255, 0.52) inset;
+      transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease, background-position 0.5s ease;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .btn-luxury::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.6) 48%, transparent 72%);
+      transform: translateX(-130%);
+      animation: btnSheen 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .btn-luxury:active {
+      transform: scale(0.95);
+      box-shadow: 0 8px 22px rgba(217, 161, 59, 0.28);
+    }
+
+    @media (hover: hover) {
+      .btn-luxury:hover {
+        transform: translateY(-2px);
+        background-position: right center;
+        box-shadow: 0 18px 44px rgba(246, 215, 132, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.65) inset;
+      }
+    }
+
+    @keyframes btnSheen {
+      0%, 60% { transform: translateX(-130%); }
+      100% { transform: translateX(130%); }
+    }
+
+    .opening-cta {
+      margin-top: 8px;
+      animation: fadeRise 1s 0.36s var(--ease-out-expo) both;
+    }
+
+    .opening-hint {
+      position: relative;
+      z-index: 2;
+      margin-top: 22px;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      animation: fadeRise 1s 0.46s var(--ease-out-expo) both;
+    }
+
+    .floating-spark {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      opacity: 0.62;
+      animation: floatSpark 6.5s ease-in-out infinite;
+    }
+
+    .floating-spark:nth-child(1) { top: 14%; left: 10%; animation-delay: 0s; }
+    .floating-spark:nth-child(2) { top: 20%; right: 12%; width: 10px; height: 10px; animation-delay: -1.8s; }
+    .floating-spark:nth-child(3) { bottom: 22%; left: 14%; width: 11px; height: 11px; animation-delay: -3.2s; }
+    .floating-spark:nth-child(4) { bottom: 6%; right: 10%; width: 14px; height: 14px; animation-delay: -4.6s; }
+
+    @keyframes floatSpark {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0.45; }
+      50% { transform: translateY(-14px) rotate(22deg) scale(1.15); opacity: 0.92; }
+    }
+
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+     * 4. MAIN APP SHELL (Hidden Until Surprise Opened)
+     * ===================================================================== */
+    #app-shell {
+      position: relative;
+      z-index: 2;
+      min-height: 100dvh;
+      display: none;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+    }
+
+    #app-shell.is-visible {
+      display: flex;
+    }
+
+    #app-shell.is-entered {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Top Frosted Navigation Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: var(--safe-top) calc(14px + var(--safe-right)) 0 calc(14px + var(--safe-left));
+      background: rgba(8, 5, 22, 0.72);
+      border-bottom: 1px solid rgba(255, 244, 214, 0.1);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+    }
+
+    .top-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      height: var(--topbar-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding-right: 6px;
+      border-radius: var(--radius-pill);
+    }
+
+    .brand-link-svg {
+      width: 36px;
+      height: 36px;
+      filter: drop-shadow(0 4px 12px rgba(246, 215, 132, 0.25));
+    }
+
+    .brand-link-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.05;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.16rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+
+    .brand-tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 244, 214, 0.14);
+      color: var(--text-primary);
+      transition: transform 0.22s var(--ease-spring), background 0.22s ease, border-color 0.22s ease;
+    }
+
+    .icon-btn:active { transform: scale(0.92); }
+
+    .icon-btn.is-playing {
+      background: rgba(244, 114, 182, 0.18);
+      border-color: rgba(244, 114, 182, 0.5);
+      color: var(--pink-200);
+      box-shadow: 0 0 18px rgba(244, 114, 182, 0.28);
+    }
+
+    .audio-wave {
+      display: none;
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      gap: 2px;
+      align-items: flex-end;
+      height: 6px;
+    }
+
+    .icon-btn.is-playing .audio-wave {
+      display: flex;
+    }
+
+    .audio-wave span {
+      width: 2px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--gold-300);
+      animation: eqBar 0.8s ease-in-out infinite alternate;
+    }
+
+    .audio-wave span:nth-child(2) { animation-delay: 0.22s; height: 6px; }
+    .audio-wave span:nth-child(3) { animation-delay: 0.44s; height: 4px; }
+
+    @keyframes eqBar {
+      from { transform: scaleY(0.4); }
+      to { transform: scaleY(1.2); }
+    }
+
+    .btn-install {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 15px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: #160c02;
+      background: linear-gradient(125deg, #fff4cc, #f6d784 48%, #d9a13b 100%);
+      box-shadow: 0 6px 20px rgba(217, 161, 59, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.45) inset;
+      transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease, opacity 0.22s;
+    }
+
+    .btn-install:active { transform: scale(0.94); }
+
+    .btn-install.is-installed {
+      color: var(--gold-100);
+      background: rgba(246, 215, 132, 0.12);
+      border: 1px solid rgba(246, 215, 132, 0.38);
+      box-shadow: none;
+    }
+
+    .btn-install svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Compact Audio Popover Panel */
+    .audio-panel {
+      position: fixed;
+      top: calc(var(--safe-top) + var(--topbar-h) + 8px);
+      right: calc(14px + var(--safe-right));
+      width: min(300px, calc(100vw - 28px));
+      z-index: 48;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 10, 38, 0.92);
+      border: 1px solid var(--glass-border-gold);
+      box-shadow: var(--shadow-luxury);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      transform-origin: top right;
+      transform: translateY(-8px) scale(0.96);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.28s var(--ease-out-expo), visibility 0.24s;
+    }
+
+    .audio-panel.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .audio-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .audio-panel-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-100);
+    }
+
+    .audio-panel-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .audio-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .audio-pill-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background 0.2s, transform 0.18s;
+      flex: 1;
+    }
+
+    .audio-pill-btn:active { transform: scale(0.96); }
+
+    .audio-pill-btn.is-primary {
+      background: linear-gradient(125deg, rgba(246, 215, 132, 0.28), rgba(244, 114, 182, 0.22));
+      border-color: rgba(246, 215, 132, 0.44);
+      color: var(--gold-100);
+    }
+
+    .audio-vol-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .audio-slider {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      outline: none;
+    }
+
+    .audio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-100), var(--gold-500));
+      box-shadow: 0 2px 10px rgba(246, 215, 132, 0.45);
+      cursor: pointer;
+    }
+
+    .audio-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-100), var(--gold-500));
+      cursor: pointer;
+    }
+
+    /* Main Content Container */
+    .main-content {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px calc(16px + var(--safe-right)) calc(var(--bottomnav-h) + var(--safe-bottom) + 28px) calc(16px + var(--safe-left));
+    }
+
+    /* View Tabs (Smooth App-Screen Transitions) */
+    .view-section {
+      display: none;
+      animation: viewEnter 0.56s var(--ease-out-expo) both;
+    }
+
+    .view-section.is-active {
+      display: block;
+    }
+
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Shared Section Header */
+    .section-head {
+      text-align: center;
+      max-width: 560px;
+      margin: 8px auto 26px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(246, 215, 132, 0.24);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 7vw, 2.9rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      margin: 10px auto 0;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      max-width: 460px;
+    }
+
+    /* Glass Card Primitive */
+    .glass-card {
+      position: relative;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-luxury);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      overflow: hidden;
+    }
+
+    /* Soft Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.68s var(--ease-out-expo), transform 0.68s var(--ease-out-expo);
+    }
+
+    .reveal.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Secondary Ghost Button */
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-100);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(246, 215, 132, 0.3);
+      transition: transform 0.2s var(--ease-spring), background 0.2s, border-color 0.2s;
+    }
+
+    .btn-ghost:active { transform: scale(0.95); }
+
+    @media (hover: hover) {
+      .btn-ghost:hover {
+        background: rgba(246, 215, 132, 0.14);
+        border-color: rgba(246, 215, 132, 0.56);
+      }
+    }
+
+    .next-chapter-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 28px;
+    }
+
+    /* =====================================================================
+     * 5. HOME VIEW — HERO + INTERACTIVE BIRTHDAY CAKE
+     * ===================================================================== */
+    .hero-card {
+      text-align: center;
+      padding: 36px 22px 32px;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(167, 139, 250, 0.22), transparent 65%),
+        radial-gradient(ellipse 70% 50% at 85% 95%, rgba(244, 114, 182, 0.16), transparent 60%),
+        rgba(17, 11, 40, 0.58);
+      border-color: rgba(246, 215, 132, 0.22);
+    }
+
+    .hero-crest {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      filter: drop-shadow(0 8px 22px rgba(246, 215, 132, 0.28));
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 11vw, 4.3rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.06;
+    }
+
+    .hero-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 9px 22px;
+      border-radius: var(--radius-pill);
+      background: rgba(246, 215, 132, 0.1);
+      border: 1px solid rgba(246, 215, 132, 0.34);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: var(--gold-100);
+    }
+
+    .hero-subtitle {
+      margin: 16px auto 0;
+      max-width: 440px;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+    }
+
+    .milestone-strip {
+      margin: 24px auto 0;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .milestone-chip {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .milestone-chip strong {
+      color: var(--gold-300);
+      font-weight: 700;
+    }
+
+    /* Interactive Birthday Cake Stage */
+    .cake-section {
+      margin-top: 22px;
+      padding: 28px 18px 26px;
+      text-align: center;
+      border-color: rgba(244, 114, 182, 0.2);
+      background:
+        radial-gradient(ellipse 75% 60% at 50% 42%, rgba(246, 215, 132, 0.14), transparent 68%),
+        rgba(14, 9, 34, 0.62);
+    }
+
+    .cake-stage {
+      position: relative;
+      max-width: 340px;
+      margin: 6px auto 12px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .cake-svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.52));
+      touch-action: manipulation;
+    }
+
+    .candle-hit {
+      cursor: pointer;
+    }
+
+    .flame-group {
+      transform-origin: center bottom;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .candle-flame-inner {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: flameFlicker 1.3s ease-in-out infinite alternate;
+    }
+
+    .candle-hit:nth-of-type(2n) .candle-flame-inner { animation-duration: 1.05s; animation-delay: -0.4s; }
+    .candle-hit:nth-of-type(3n) .candle-flame-inner { animation-duration: 1.5s; animation-delay: -0.8s; }
+
+    @keyframes flameFlicker {
+      0% { transform: scale(1, 1) rotate(-2deg); }
+      50% { transform: scale(0.95, 1.08) rotate(1.8deg); }
+      100% { transform: scale(1.04, 0.96) rotate(-1deg); }
+    }
+
+    .flame-halo {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: haloBreath 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes haloBreath {
+      from { opacity: 0.45; transform: scale(0.92); }
+      to { opacity: 0.85; transform: scale(1.12); }
+    }
+
+    .candle-hit.is-out .flame-group {
+      opacity: 0;
+      transform: scale(0.2);
+      pointer-events: none;
+    }
+
+    .smoke-puff {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+
+    .candle-hit.is-out .smoke-puff {
+      animation: smokeRise 1.6s ease-out forwards;
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.72; transform: translate(0, 0) scale(0.7); }
+      55% { opacity: 0.4; transform: translate(5px, -18px) scale(1.3); }
+      100% { opacity: 0; transform: translate(-4px, -38px) scale(1.9); }
+    }
+
+    .cake-status {
+      min-height: 28px;
+      margin: 8px 0 16px;
+      font-size: 0.9rem;
+      color: var(--gold-100);
+      font-weight: 500;
+      transition: opacity 0.3s;
+    }
+
+    .cake-status.is-celebrating {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      letter-spacing: 0.04em;
+      color: var(--pink-200);
+    }
+
+    .cake-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .cake-tap-tip {
+      margin: 12px 0 0;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* Quick Stats / Highlight Cards on Home */
+    .home-pillars {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .pillar-tile {
+      padding: 16px 12px;
+      text-align: center;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 244, 214, 0.1);
+      transition: transform 0.24s var(--ease-spring), border-color 0.24s;
+    }
+
+    .pillar-tile:active { transform: scale(0.96); }
+
+    .pillar-icon {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(246, 215, 132, 0.12);
+      border: 1px solid rgba(246, 215, 132, 0.26);
+      color: var(--gold-300);
+    }
+
+    .pillar-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+    }
+
+    .pillar-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* =====================================================================
+     * 6. WISHES VIEW — PERSONALIZED LETTER + INTERACTIVE WISH CARDS
+     * ===================================================================== */
+    .letter-card {
+      padding: 36px 24px 32px;
+      border-color: rgba(246, 215, 132, 0.3);
+      background:
+        radial-gradient(ellipse 90% 45% at 50% 0%, rgba(246, 215, 132, 0.14), transparent 62%),
+        radial-gradient(ellipse 75% 55% at 100% 100%, rgba(244, 114, 182, 0.14), transparent 65%),
+        rgba(17, 11, 40, 0.72);
+    }
+
+    .letter-card::before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border-radius: calc(var(--radius-lg) - 8px);
+      border: 1px solid rgba(246, 215, 132, 0.14);
+      pointer-events: none;
+    }
+
+    .letter-quote-mark {
+      font-family: var(--font-display);
+      font-size: 3.4rem;
+      line-height: 0.7;
+      color: var(--gold-300);
+      opacity: 0.52;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .letter-body {
+      max-width: 580px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .letter-body p {
+      margin: 0;
+      font-size: clamp(0.98rem, 2.8vw, 1.08rem);
+      line-height: 1.78;
+      color: rgba(248, 244, 255, 0.92);
+      font-family: var(--font-display);
+      letter-spacing: 0.01em;
+    }
+
+    .letter-divider {
+      width: 110px;
+      height: 1px;
+      margin: 26px auto 20px;
+      background: linear-gradient(90deg, transparent, rgba(246, 215, 132, 0.72), transparent);
+    }
+
+    .letter-signature {
+      text-align: center;
+    }
+
+    .sig-lead {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 6px;
+    }
+
+    .sig-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.32rem, 5vw, 1.7rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold-100);
+    }
+
+    .sig-heart {
+      color: #fb7185;
+      text-shadow: 0 0 14px rgba(251, 113, 133, 0.65);
+    }
+
+    /* Special Interactive Wish Cards Grid */
+    .subhead-row {
+      margin: 34px 0 16px;
+      text-align: center;
+    }
+
+    .subhead-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 5.2vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .subhead-sub {
+      margin: 6px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .wish-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .wish-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (min-width: 780px) {
+      .wish-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .wish-card {
+      position: relative;
+      text-align: left;
+      min-height: 172px;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--card-bg, rgba(22, 14, 48, 0.68));
+      border: 1px solid var(--card-border, rgba(246, 215, 132, 0.22));
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      overflow: hidden;
+      transition: transform 0.28s var(--ease-spring), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .wish-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 88% 12%, var(--card-glow, rgba(246, 215, 132, 0.18)), transparent 58%);
+      pointer-events: none;
+    }
+
+    .wish-card:active {
+      transform: scale(0.97);
+    }
+
+    .wish-card.is-open {
+      border-color: var(--card-accent, var(--gold-300));
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 28px var(--card-glow, rgba(246, 215, 132, 0.16));
+    }
+
+    .wish-card-top {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wish-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--card-accent, var(--gold-300));
+    }
+
+    .wish-index {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+    }
+
+    .wish-card-title {
+      position: relative;
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .wish-card-prompt {
+      position: relative;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--card-accent, var(--gold-300));
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wish-card.is-open .wish-card-prompt {
+      display: none;
+    }
+
+    .wish-card-msg {
+      position: relative;
+      display: none;
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.62;
+      color: var(--text-secondary);
+      animation: fadeRise 0.42s var(--ease-out-expo) both;
+    }
+
+    .wish-card.is-open .wish-card-msg {
+      display: block;
+    }
+
+    /* Individual luxury card accents */
+    .wish-card[data-theme="gold"] { --card-accent: #f6d784; --card-glow: rgba(246, 215, 132, 0.22); --card-border: rgba(246, 215, 132, 0.26); }
+    .wish-card[data-theme="rose"] { --card-accent: #f9a8d4; --card-glow: rgba(244, 114, 182, 0.24); --card-border: rgba(244, 114, 182, 0.26); }
+    .wish-card[data-theme="lav"]  { --card-accent: #c4b5fd; --card-glow: rgba(167, 139, 250, 0.24); --card-border: rgba(167, 139, 250, 0.26); }
+    .wish-card[data-theme="sky"]  { --card-accent: #bae6fd; --card-glow: rgba(125, 211, 252, 0.22); --card-border: rgba(125, 211, 252, 0.24); }
+    .wish-card[data-theme="mint"] { --card-accent: #a7f3d0; --card-glow: rgba(110, 231, 183, 0.2);  --card-border: rgba(110, 231, 183, 0.24); }
+    .wish-card[data-theme="amber"]{ --card-accent: #fde68a; --card-glow: rgba(251, 191, 36, 0.22);  --card-border: rgba(251, 191, 36, 0.26); }
+
+    /* =====================================================================
+     * 7. MEMORIES VIEW — LUXURY GALLERY + TOUCH LIGHTBOX
+     * ===================================================================== */
+    .memories-note {
+      margin: -10px auto 22px;
+      max-width: 520px;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(246, 215, 132, 0.3);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .memories-note code {
+      color: var(--gold-300);
+      background: rgba(246, 215, 132, 0.1);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    .memory-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-md);
+      background: rgba(16, 10, 38, 0.7);
+      border: 1px solid rgba(255, 244, 214, 0.14);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.44);
+      overflow: hidden;
+      text-align: left;
+      transition: transform 0.3s var(--ease-spring), border-color 0.3s ease;
+    }
+
+    .memory-card:active { transform: scale(0.97); }
+
+    @media (hover: hover) {
+      .memory-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(246, 215, 132, 0.44);
+      }
+    }
+
+    .memory-frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      width: 100%;
+      overflow: hidden;
+      background: #0b061d;
+    }
+
+    .memory-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s var(--ease-out-expo);
+    }
+
+    @media (hover: hover) {
+      .memory-card:hover .memory-frame img {
+        transform: scale(1.06);
+      }
+    }
+
+    .memory-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(6, 4, 14, 0.68);
+      border: 1px solid rgba(246, 215, 132, 0.3);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold-100);
+      backdrop-filter: blur(8px);
+    }
+
+    .memory-meta {
+      padding: 12px 13px 14px;
+    }
+
+    .memory-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .memory-caption {
+      margin: 3px 0 0;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+     * 8. SURPRISE VIEW — FIREWORKS FINALE
+     * ===================================================================== */
+    .finale-stage {
+      position: relative;
+      min-height: min(72dvh, 620px);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 20px;
+      background:
+        radial-gradient(ellipse 85% 65% at 50% 45%, rgba(44, 20, 92, 0.65), rgba(5, 3, 12, 0.96) 72%);
+      border: 1px solid rgba(246, 215, 132, 0.28);
+      box-shadow: var(--shadow-luxury);
+      touch-action: manipulation;
+    }
+
+    #finale-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .finale-content {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+      pointer-events: none;
+    }
+
+    .finale-crest {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 16px;
+      filter: drop-shadow(0 0 28px rgba(246, 215, 132, 0.45));
+      animation: floatCrest 4.8s ease-in-out infinite;
+    }
+
+    .finale-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 10vw, 4rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.08;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    .finale-sub {
+      margin: 14px auto 0;
+      max-width: 400px;
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 3.8vw, 1.32rem);
+      letter-spacing: 0.08em;
+      line-height: 1.5;
+      color: var(--gold-100);
+      text-transform: uppercase;
+    }
+
+    .finale-sig {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 8px;
+      margin-top: 22px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(8, 5, 22, 0.72);
+      border: 1px solid rgba(246, 215, 132, 0.36);
+      font-size: clamp(0.66rem, 2.8vw, 0.78rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      backdrop-filter: blur(10px);
+    }
+
+    .finale-controls {
+      position: relative;
+      z-index: 3;
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .finale-tip {
+      position: relative;
+      z-index: 2;
+      margin: 14px 0 0;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+     * 9. BOTTOM ANDROID-STYLE NAVIGATION BAR
+     * ===================================================================== */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      padding: 8px calc(12px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(12px + var(--safe-left));
+      background: rgba(9, 6, 24, 0.84);
+      border-top: 1px solid rgba(255, 244, 214, 0.12);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+    }
+
+    .bottom-nav-inner {
+      position: relative;
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .nav-item {
+      position: relative;
+      min-height: 54px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      transition: color 0.22s ease, background 0.22s ease, transform 0.2s var(--ease-spring);
+    }
+
+    .nav-item svg {
+      width: 21px;
+      height: 21px;
+      transition: transform 0.24s var(--ease-spring);
+    }
+
+    .nav-item:active { transform: scale(0.92); }
+
+    .nav-item.is-active {
+      color: var(--gold-100);
+      background: linear-gradient(180deg, rgba(246, 215, 132, 0.18), rgba(244, 114, 182, 0.12));
+      box-shadow: 0 0 0 1px rgba(246, 215, 132, 0.28) inset;
+    }
+
+    .nav-item.is-active svg {
+      transform: translateY(-1px) scale(1.06);
+      color: var(--gold-300);
+    }
+
+    /* =====================================================================
+     * 10. MODALS (INSTALL GUIDE SHEET & GALLERY LIGHTBOX) + TOAST
+     * ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: calc(16px + var(--safe-top)) calc(14px + var(--safe-right)) calc(16px + var(--safe-bottom)) calc(14px + var(--safe-left));
+      background: rgba(4, 2, 10, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      padding: 24px 22px 22px;
+      background: linear-gradient(170deg, rgba(25, 15, 52, 0.98), rgba(10, 6, 24, 0.98));
+      border: 1px solid rgba(246, 215, 132, 0.32);
+      box-shadow: var(--shadow-luxury);
+      transform: translateY(28px) scale(0.97);
+      transition: transform 0.36s var(--ease-out-expo);
+    }
+
+    .modal-backdrop.is-open .modal-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .modal-app-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .modal-close {
+      margin-left: auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+
+    .install-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .install-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .install-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(246, 215, 132, 0.18);
+      color: var(--gold-100);
+      font-size: 0.74rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .install-os-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 0 0 16px;
+    }
+
+    .modal-platform-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .platform-tab {
+      min-height: 36px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .platform-tab.is-active {
+      background: rgba(246, 215, 132, 0.2);
+      color: var(--gold-100);
+    }
+
+    /* Lightbox Modal */
+    .lightbox-backdrop {
+      align-items: center;
+    }
+
+    .lightbox-sheet {
+      width: 100%;
+      max-width: 520px;
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background: rgba(10, 6, 24, 0.96);
+      border: 1px solid rgba(246, 215, 132, 0.28);
+      box-shadow: var(--shadow-luxury);
+      transform: scale(0.94);
+      transition: transform 0.3s var(--ease-out-expo);
+    }
+
+    .modal-backdrop.is-open .lightbox-sheet {
+      transform: scale(1);
+    }
+
+    .lightbox-img-wrap {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #06040e;
+      aspect-ratio: 4 / 5;
+      max-height: 62dvh;
+      margin: 0 auto;
+    }
+
+    .lightbox-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .lightbox-caption-box {
+      text-align: center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .lightbox-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--gold-100);
+    }
+
+    .lightbox-caption {
+      margin: 2px 0 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--bottomnav-h) + var(--safe-bottom) + 18px);
+      transform: translate(-50%, 16px);
+      z-index: 120;
+      max-width: calc(100vw - 32px);
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(18, 12, 42, 0.94);
+      border: 1px solid rgba(246, 215, 132, 0.42);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.56);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--gold-100);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.3s var(--ease-out-expo);
+      backdrop-filter: blur(16px);
+    }
+
+    .toast.is-open {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Responsive Fine-Tuning */
+    @media (max-width: 375px) {
+      .brand-tag { display: none; }
+      .btn-install { padding: 0 12px; font-size: 0.68rem; }
+      .hero-card { padding: 28px 16px 26px; }
+      .letter-card { padding: 28px 18px 26px; }
+      .home-pillars { gap: 8px; }
+      .pillar-tile { padding: 12px 6px; }
+    }
+
+    @media (min-width: 680px) {
+      .hero-card { padding: 48px 40px 42px; }
+      .cake-section { padding: 36px 32px; }
+      .letter-card { padding: 48px 44px 40px; }
+    }
+
+    /* Reduced Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .aurora-orb { animation: none; }
+      .btn-luxury::after { display: none; }
+    }
+  </style>
+</head>
+
+<body class="lock-scroll">
+  <!-- Ambient Starfield & Burst Particle Canvas -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Soft Floating Aurora Lights -->
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora-orb aurora-orb--purple"></div>
+    <div class="aurora-orb aurora-orb--pink"></div>
+    <div class="aurora-orb aurora-orb--gold"></div>
+  </div>
+
+  <!-- Shared Reusable HBM Brand Crest SVG Definitions -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="hbmGoldRing" gradientUnits="userSpaceOnUse" x1="80" y1="80" x2="432" y2="432">
+        <stop offset="0%" stop-color="#fff6d6"/>
+        <stop offset="30%" stop-color="#f6d784"/>
+        <stop offset="65%" stop-color="#c98e2c"/>
+        <stop offset="100%" stop-color="#ffeaa8"/>
+      </linearGradient>
+      <linearGradient id="hbmGoldGlyph" gradientUnits="userSpaceOnUse" x1="0" y1="196" x2="0" y2="314">
+        <stop offset="0%" stop-color="#fff8de"/>
+        <stop offset="40%" stop-color="#f6d784"/>
+        <stop offset="76%" stop-color="#cb922f"/>
+        <stop offset="100%" stop-color="#fae19c"/>
+      </linearGradient>
+      <linearGradient id="hbmRoseGold" gradientUnits="userSpaceOnUse" x1="-30" y1="-30" x2="30" y2="30">
+        <stop offset="0%" stop-color="#fce7f3"/>
+        <stop offset="48%" stop-color="#f472b6"/>
+        <stop offset="100%" stop-color="#f5d27a"/>
+      </linearGradient>
+      <symbol id="hbm-logo-crest" viewBox="0 0 512 512">
+        <circle cx="256" cy="260" r="184" fill="none" stroke="url(#hbmGoldRing)" stroke-opacity="0.22" stroke-width="3"/>
+        <circle cx="256" cy="260" r="164" fill="#0d0724" fill-opacity="0.82" stroke="url(#hbmGoldRing)" stroke-width="9"/>
+        <circle cx="256" cy="260" r="145" fill="none" stroke="url(#hbmGoldRing)" stroke-opacity="0.48" stroke-width="2.5"/>
+        <g transform="translate(256, 94)">
+          <path d="M 0 -32 L 8 -8 L 32 0 L 8 8 L 0 32 L -8 8 L -32 0 L -8 -8 Z" fill="url(#hbmRoseGold)"/>
+          <circle cx="0" cy="0" r="5" fill="#fffaf0"/>
+          <path d="M -46 10 L -42 18 L -34 22 L -42 26 L -46 34 L -50 26 L -58 22 L -50 18 Z" fill="#f6d784"/>
+          <path d="M 46 10 L 50 18 L 58 22 L 50 26 L 46 34 L 42 26 L 34 22 L 42 18 Z" fill="#f6d784"/>
+        </g>
+        <g fill="none" stroke="url(#hbmGoldGlyph)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 140 202 L 140 308" stroke-width="18"/>
+          <path d="M 192 202 L 192 308" stroke-width="18"/>
+          <path d="M 140 254 L 192 254" stroke-width="14"/>
+          <line x1="128" y1="202" x2="152" y2="202" stroke-width="5"/>
+          <line x1="128" y1="308" x2="152" y2="308" stroke-width="5"/>
+          <line x1="180" y1="202" x2="204" y2="202" stroke-width="5"/>
+          <line x1="180" y1="308" x2="204" y2="308" stroke-width="5"/>
+          <path d="M 224 202 L 224 308" stroke-width="18"/>
+          <path d="M 224 202 L 254 202 C 272 202 281 213 281 227 C 281 241 271 252 252 253 L 224 253" stroke-width="15"/>
+          <path d="M 224 253 L 257 253 C 278 253 288 265 288 281 C 288 297 276 308 255 308 L 224 308" stroke-width="16"/>
+          <path d="M 312 308 L 312 202 L 344 268 L 376 202 L 376 308" stroke-width="16"/>
+        </g>
+        <g transform="translate(256, 344)">
+          <line x1="-72" y1="0" x2="-16" y2="0" stroke="url(#hbmGoldRing)" stroke-width="3" stroke-opacity="0.72" stroke-linecap="round"/>
+          <line x1="16" y1="0" x2="72" y2="0" stroke="url(#hbmGoldRing)" stroke-width="3" stroke-opacity="0.72" stroke-linecap="round"/>
+          <path d="M 0 -9 L 3 -3 L 9 0 L 3 3 L 0 9 L -3 3 L -9 0 L -3 -3 Z" fill="#f472b6"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===================================================================
+       CINEMATIC OPENING SCREEN (Hides main app until opened)
+       =================================================================== -->
+  <section id="opening-screen" aria-label="HBM Birthday Surprise Invitation">
+    <!-- Subtle Decorative 4-Point Stars -->
+    <svg class="floating-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="#f6d784"/></svg>
+    <svg class="floating-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="#f472b6"/></svg>
+    <svg class="floating-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="#c4b5fd"/></svg>
+    <svg class="floating-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" fill="#fff4cc"/></svg>
+
+    <div class="opening-inner">
+      <div class="opening-crest-wrap">
+        <svg class="opening-crest-svg" role="img" aria-label="HBM Logo">
+          <use href="#hbm-logo-crest"/>
+        </svg>
+      </div>
+
+      <div class="opening-date-pill">
+        <span class="opening-date-dot" aria-hidden="true"></span>
+        <span>07 January 2009</span>
+      </div>
+
+      <h1 class="opening-kicker">A Special Day Is Here</h1>
+
+      <div class="opening-brand gold-text" aria-label="HBM">HBM</div>
+
+      <p class="opening-sub">A luxury digital birthday invitation awaits. Tap below to reveal the celebration.</p>
+
+      <button type="button" id="open-surprise-btn" class="btn-luxury opening-cta">
+        <span>Open Your Surprise</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7"/>
+        </svg>
+      </button>
+
+      <div class="opening-hint">Crafted with wishes from Shah Fahad</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       MAIN ANDROID-FIRST APPLICATION SHELL
+       =================================================================== -->
+  <div id="app-shell" aria-hidden="true">
+    <!-- Top Frosted App Bar -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <button type="button" class="brand-link" data-nav="home" aria-label="HBM Home">
+          <svg class="brand-link-svg" aria-hidden="true"><use href="#hbm-logo-crest"/></svg>
+          <span class="brand-link-text">
+            <span class="brand-name gold-text">HBM</span>
+            <span class="brand-tag">07 · 01 · 09</span>
+          </span>
+        </button>
+
+        <div class="top-actions">
+          <button type="button" id="audio-toggle-btn" class="icon-btn" aria-label="Music controls" aria-expanded="false" aria-controls="audio-panel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18V5l12-2v13"/>
+              <circle cx="6" cy="18" r="3"/>
+              <circle cx="18" cy="16" r="3"/>
+            </svg>
+            <span class="audio-wave" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+
+          <button type="button" id="install-app-btn" class="btn-install" aria-label="Install HBM App">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"/>
+              <path d="m7 10 5 5 5-5"/>
+              <path d="M5 20h14"/>
+            </svg>
+            <span id="install-btn-label">Install App</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Optional Audio Control Drawer -->
+    <aside id="audio-panel" class="audio-panel" aria-label="Background Music Controls">
+      <div class="audio-panel-head">
+        <div>
+          <div class="audio-panel-title">Celebration Music</div>
+          <div class="audio-panel-sub" id="audio-status-text">Paused · Optional ambient melody</div>
+        </div>
+        <button type="button" id="audio-close-btn" class="modal-close" aria-label="Close music controls" style="width:34px;height:34px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="audio-controls-row">
+        <button type="button" id="audio-play-btn" class="audio-pill-btn is-primary">
+          <svg id="audio-play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <span id="audio-play-label">Play</span>
+        </button>
+        <button type="button" id="audio-mute-btn" class="audio-pill-btn" aria-pressed="false">
+          <svg id="audio-mute-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <span id="audio-mute-label">Mute</span>
+        </button>
+      </div>
+      <div class="audio-vol-row">
+        <span>Vol</span>
+        <input type="range" id="audio-volume" class="audio-slider" min="0" max="100" value="65" aria-label="Music volume">
+        <span id="audio-volume-pct" style="min-width:34px;text-align:right;">65%</span>
+      </div>
+    </aside>
+
+    <!-- Main View Switcher Container -->
+    <main class="main-content">
+
+      <!-- ===============================================================
+           VIEW 1: HOME (Hero + Interactive Birthday Cake)
+           =============================================================== -->
+      <section id="view-home" class="view-section is-active" aria-label="Home">
+        <article class="glass-card hero-card">
+          <svg class="hero-crest" aria-hidden="true"><use href="#hbm-logo-crest"/></svg>
+          <h1 class="hero-title gradient-text">HAPPY<br>BIRTHDAY!</h1>
+          <div class="hero-date">07 JANUARY 2009</div>
+          <p class="hero-subtitle">
+            Celebrating a truly special soul, a bright new chapter, and endless dreams waiting to shine.
+          </p>
+          <div class="milestone-strip">
+            <div class="milestone-chip">
+              <span aria-hidden="true">✦</span>
+              <span>Turning <strong id="milestone-age">18</strong></span>
+            </div>
+            <div class="milestone-chip">
+              <span aria-hidden="true">✦</span>
+              <span id="milestone-countdown">Counting down to 07 Jan</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Interactive Tiered Birthday Cake -->
+        <article class="glass-card cake-section reveal">
+          <div class="eyebrow">Make A Wish</div>
+          <h2 class="section-title gold-text" style="font-size:clamp(1.5rem,6vw,2.2rem);">Interactive Birthday Cake</h2>
+
+          <div class="cake-stage">
+            <svg id="birthday-cake-svg" class="cake-svg" viewBox="0 0 360 320" role="img" aria-label="Interactive birthday cake with 5 glowing candles">
+              <defs>
+                <linearGradient id="standGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#a87624"/>
+                  <stop offset="30%" stop-color="#fce8a6"/>
+                  <stop offset="55%" stop-color="#d8a13d"/>
+                  <stop offset="82%" stop-color="#fff0bc"/>
+                  <stop offset="100%" stop-color="#9e6d1f"/>
+                </linearGradient>
+                <linearGradient id="tierBottom" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#2a1659"/>
+                  <stop offset="28%" stop-color="#4e2a8e"/>
+                  <stop offset="68%" stop-color="#331868"/>
+                  <stop offset="100%" stop-color="#1e0e44"/>
+                </linearGradient>
+                <linearGradient id="tierTop" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#4a1f62"/>
+                  <stop offset="36%" stop-color="#7c3386"/>
+                  <stop offset="72%" stop-color="#5a216f"/>
+                  <stop offset="100%" stop-color="#35134a"/>
+                </linearGradient>
+                <linearGradient id="frostingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fff9f2"/>
+                  <stop offset="65%" stop-color="#f7dce9"/>
+                  <stop offset="100%" stop-color="#e5b8d4"/>
+                </linearGradient>
+                <linearGradient id="candleGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#d99f35"/>
+                  <stop offset="50%" stop-color="#fff5d2"/>
+                  <stop offset="100%" stop-color="#c48a24"/>
+                </linearGradient>
+                <linearGradient id="candlePink" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#db2777"/>
+                  <stop offset="50%" stop-color="#fbcfe8"/>
+                  <stop offset="100%" stop-color="#be185d"/>
+                </linearGradient>
+                <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff3b0" stop-opacity="0.92"/>
+                  <stop offset="45%" stop-color="#fbbf24" stop-opacity="0.38"/>
+                  <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="flameOuter" x1="0%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="#f97316"/>
+                  <stop offset="48%" stop-color="#fde047"/>
+                  <stop offset="100%" stop-color="#fffbeb"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Ambient floor shadow -->
+              <ellipse cx="180" cy="296" rx="124" ry="12" fill="rgba(0,0,0,0.48)"/>
+
+              <!-- Luxury Gold Pedestal Stand -->
+              <path d="M 152 266 L 208 266 L 218 286 Q 230 294 236 296 L 124 296 Q 130 294 142 286 Z" fill="url(#standGold)"/>
+              <ellipse cx="180" cy="264" rx="138" ry="16" fill="url(#standGold)"/>
+              <ellipse cx="180" cy="261" rx="128" ry="11" fill="#2c1d09" fill-opacity="0.28"/>
+
+              <!-- Bottom Tier -->
+              <rect x="64" y="190" width="232" height="68" rx="12" fill="url(#tierBottom)"/>
+              <ellipse cx="180" cy="256" rx="116" ry="11" fill="#200f47"/>
+              <!-- Bottom gold ribbon band -->
+              <rect x="64" y="236" width="232" height="8" fill="url(#standGold)" opacity="0.92"/>
+              <!-- Pearl border studs -->
+              <g fill="#fff6de" opacity="0.92">
+                <circle cx="80" cy="253" r="4"/><circle cx="100" cy="257" r="4"/><circle cx="120" cy="260" r="4"/>
+                <circle cx="140" cy="262" r="4"/><circle cx="160" cy="263" r="4"/><circle cx="180" cy="264" r="4"/>
+                <circle cx="200" cy="263" r="4"/><circle cx="220" cy="262" r="4"/><circle cx="240" cy="260" r="4"/>
+                <circle cx="260" cy="257" r="4"/><circle cx="280" cy="253" r="4"/>
+              </g>
+              <!-- Scalloped frosting drip on bottom tier -->
+              <path d="M 64 190 Q 64 176 180 176 Q 296 176 296 190 L 296 202 Q 284 218 272 204 Q 260 226 246 206 Q 232 222 218 205 Q 204 228 190 207 Q 176 226 162 206 Q 146 222 132 205 Q 116 228 102 206 Q 86 220 74 202 Q 66 206 64 202 Z" fill="url(#frostingGrad)"/>
+
+              <!-- Decorative Gold Stars on Bottom Tier -->
+              <g fill="#f6d784" opacity="0.88">
+                <path d="M 108 223 L 110 228 L 115 230 L 110 232 L 108 237 L 106 232 L 101 230 L 106 228 Z"/>
+                <path d="M 180 221 L 182.5 227 L 188.5 229.5 L 182.5 232 L 180 238 L 177.5 232 L 171.5 229.5 L 177.5 227 Z"/>
+                <path d="M 252 223 L 254 228 L 259 230 L 254 232 L 252 237 L 250 232 L 245 230 L 250 228 Z"/>
+              </g>
+
+              <!-- Top Tier -->
+              <rect x="96" y="122" width="168" height="62" rx="10" fill="url(#tierTop)"/>
+              <ellipse cx="180" cy="183" rx="84" ry="8" fill="#321146"/>
+              <!-- Gold ribbon accent -->
+              <rect x="96" y="168" width="168" height="6" fill="url(#standGold)" opacity="0.92"/>
+              <!-- Top tier frosting crown -->
+              <path d="M 96 122 Q 96 108 180 108 Q 264 108 264 122 L 264 134 Q 252 152 240 135 Q 226 158 212 136 Q 198 152 184 136 Q 170 158 156 136 Q 142 152 128 135 Q 112 154 96 134 Z" fill="url(#frostingGrad)"/>
+              <ellipse cx="180" cy="116" rx="82" ry="11" fill="#fffaf5"/>
+
+              <!-- Subtle HBM Monogram Plate on Bottom Tier? Actually crisp small center badge -->
+              <g transform="translate(180, 152)">
+                <text text-anchor="middle" y="4" font-family="Georgia, serif" font-size="13" font-weight="700" letter-spacing="4" fill="#fff5d1">HBM</text>
+              </g>
+
+              <!-- 5 Interactive Candles (x = 124, 152, 180, 208, 236) -->
+              <g class="candle-hit" data-candle="0" role="button" tabindex="0" aria-label="Candle 1">
+                <rect x="111" y="40" width="26" height="78" fill="transparent"/>
+                <rect x="119" y="72" width="10" height="44" rx="3" fill="url(#candleGold)"/>
+                <line x1="124" y1="66" x2="124" y2="73" stroke="#1f1428" stroke-width="2" stroke-linecap="round"/>
+                <g class="flame-group">
+                  <circle class="flame-halo" cx="124" cy="54" r="22" fill="url(#flameGlow)"/>
+                  <path class="candle-flame-inner" d="M 124 38 C 132 50 132 61 124 66 C 116 61 116 50 124 38 Z" fill="url(#flameOuter)"/>
+                </g>
+                <circle class="smoke-puff" cx="124" cy="60" r="5" fill="#e5e0f0"/>
+              </g>
+
+              <g class="candle-hit" data-candle="1" role="button" tabindex="0" aria-label="Candle 2">
+                <rect x="139" y="32" width="26" height="86" fill="transparent"/>
+                <rect x="147" y="64" width="10" height="52" rx="3" fill="url(#candlePink)"/>
+                <line x1="152" y1="58" x2="152" y2="65" stroke="#1f1428" stroke-width="2" stroke-linecap="round"/>
+                <g class="flame-group">
+                  <circle class="flame-halo" cx="152" cy="46" r="22" fill="url(#flameGlow)"/>
+                  <path class="candle-flame-inner" d="M 152 30 C 160 42 160 53 152 58 C 144 53 144 42 152 30 Z" fill="url(#flameOuter)"/>
+                </g>
+                <circle class="smoke-puff" cx="152" cy="52" r="5" fill="#e5e0f0"/>
+              </g>
+
+              <g class="candle-hit" data-candle="2" role="button" tabindex="0" aria-label="Candle 3">
+                <rect x="167" y="22" width="26" height="96" fill="transparent"/>
+                <rect x="175" y="54" width="10" height="62" rx="3" fill="url(#candleGold)"/>
+                <line x1="180" y1="48" x2="180" y2="55" stroke="#1f1428" stroke-width="2" stroke-linecap="round"/>
+                <g class="flame-group">
+                  <circle class="flame-halo" cx="180" cy="36" r="26" fill="url(#flameGlow)"/>
+                  <path class="candle-flame-inner" d="M 180 18 C 189 32 189 43 180 48 C 171 43 171 32 180 18 Z" fill="url(#flameOuter)"/>
+                </g>
+                <circle class="smoke-puff" cx="180" cy="42" r="5.5" fill="#e5e0f0"/>
+              </g>
+
+              <g class="candle-hit" data-candle="3" role="button" tabindex="0" aria-label="Candle 4">
+                <rect x="195" y="32" width="26" height="86" fill="transparent"/>
+                <rect x="203" y="64" width="10" height="52" rx="3" fill="url(#candlePink)"/>
+                <line x1="208" y1="58" x2="208" y2="65" stroke="#1f1428" stroke-width="2" stroke-linecap="round"/>
+                <g class="flame-group">
+                  <circle class="flame-halo" cx="208" cy="46" r="22" fill="url(#flameGlow)"/>
+                  <path class="candle-flame-inner" d="M 208 30 C 216 42 216 53 208 58 C 200 53 200 42 208 30 Z" fill="url(#flameOuter)"/>
+                </g>
+                <circle class="smoke-puff" cx="208" cy="52" r="5" fill="#e5e0f0"/>
+              </g>
+
+              <g class="candle-hit" data-candle="4" role="button" tabindex="0" aria-label="Candle 5">
+                <rect x="223" y="40" width="26" height="78" fill="transparent"/>
+                <rect x="231" y="72" width="10" height="44" rx="3" fill="url(#candleGold)"/>
+                <line x1="236" y1="66" x2="236" y2="73" stroke="#1f1428" stroke-width="2" stroke-linecap="round"/>
+                <g class="flame-group">
+                  <circle class="flame-halo" cx="236" cy="54" r="22" fill="url(#flameGlow)"/>
+                  <path class="candle-flame-inner" d="M 236 38 C 244 50 244 61 236 66 C 228 61 228 50 236 38 Z" fill="url(#flameOuter)"/>
+                </g>
+                <circle class="smoke-puff" cx="236" cy="60" r="5" fill="#e5e0f0"/>
+              </g>
+            </svg>
+          </div>
+
+          <div id="cake-status" class="cake-status" aria-live="polite">5 candles glowing — close your eyes &amp; make a wish!</div>
+
+          <div class="cake-actions">
+            <button type="button" id="blow-candles-btn" class="btn-luxury" style="min-height:48px;padding:0 24px;font-size:0.8rem;">
+              Blow All Candles
+            </button>
+            <button type="button" id="relight-candles-btn" class="btn-ghost" hidden>
+              Relight Candles
+            </button>
+          </div>
+          <p class="cake-tap-tip">Tip: tap any individual flame to blow it out one by one</p>
+        </article>
+
+        <!-- Quick Chapter Shortcuts -->
+        <div class="home-pillars reveal">
+          <button type="button" class="pillar-tile" data-nav="wishes">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </span>
+            <div class="pillar-label">Wishes</div>
+            <div class="pillar-sub">Letter &amp; cards</div>
+          </button>
+          <button type="button" class="pillar-tile" data-nav="memories">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            </span>
+            <div class="pillar-label">Memories</div>
+            <div class="pillar-sub">Gallery frames</div>
+          </button>
+          <button type="button" class="pillar-tile" data-nav="surprise">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2-6.3-4.6L5.7 21 8 13.8 2 9.4h7.6z"/></svg>
+            </span>
+            <div class="pillar-label">Surprise</div>
+            <div class="pillar-sub">Fireworks finale</div>
+          </button>
+        </div>
+
+        <div class="next-chapter-wrap">
+          <button type="button" class="btn-ghost" data-nav="wishes">
+            <span>Read Your Birthday Wishes</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           VIEW 2: WISHES (Personalized Letter + Interactive Wish Cards)
+           =============================================================== -->
+      <section id="view-wishes" class="view-section" aria-label="Birthday Wishes">
+        <header class="section-head">
+          <div class="eyebrow">From The Heart</div>
+          <h2 class="section-title gradient-text">Birthday Wishes</h2>
+          <p class="section-desc">Words chosen specially to celebrate everything wonderful about your day.</p>
+        </header>
+
+        <article class="glass-card letter-card reveal">
+          <div class="letter-quote-mark" aria-hidden="true">“</div>
+          <div class="letter-body">
+            <p>On your special day, I wish you endless happiness, beautiful memories, success in everything you do, and countless reasons to smile.</p>
+            <p>May this new chapter of your life bring wonderful opportunities, positive experiences, and unforgettable moments.</p>
+            <p>Always keep believing in yourself, keep shining, and never stop moving towards your dreams.</p>
+            <p>Wishing you an amazing birthday and a beautiful year ahead!</p>
+          </div>
+          <div class="letter-divider" aria-hidden="true"></div>
+          <div class="letter-signature">
+            <p class="sig-lead">With Best Wishes,</p>
+            <p class="sig-name">SHAH FAHAD <span class="sig-heart" aria-hidden="true">❤️</span></p>
+          </div>
+        </article>
+
+        <div class="subhead-row reveal">
+          <h3 class="subhead-title gold-text">Special Wishes Collection</h3>
+          <p class="subhead-sub">Tap each card to unlock a personal blessing for the year ahead.</p>
+        </div>
+
+        <div class="wish-grid" id="wish-cards-grid">
+          <button type="button" class="wish-card reveal" data-theme="gold" aria-expanded="false">
+            <div class="wish-card-top">
+              <span class="wish-emblem" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+              </span>
+              <span class="wish-index">01</span>
+            </div>
+            <h4 class="wish-card-title">Endless Joy</h4>
+            <span class="wish-card-prompt">Tap to reveal ✦</span>
+            <p class="wish-card-msg">May bright mornings, warm laughter, and effortless smiles follow you through every single season ahead.</p>
+          </button>
+
+          <button type="button" class="wish-card reveal" data-theme="rose" aria-expanded="false">
+            <div class="wish-card-top">
+              <span class="wish-emblem" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              </span>
+              <span class="wish-index">02</span>
+            </div>
+            <h4 class="wish-card-title">Fearless Dreams</h4>
+            <span class="wish-card-prompt">Tap to reveal ✦</span>
+            <p class="wish-card-msg">Never shrink your ambition. Every bold dream you chase has a way of opening extraordinary doors.</p>
+          </button>
+
+          <button type="button" class="wish-card reveal" data-theme="lav" aria-expanded="false">
+            <div class="wish-card-top">
+              <span class="wish-emblem" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              </span>
+              <span class="wish-index">03</span>
+            </div>
+            <h4 class="wish-card-title">True Peace</h4>
+            <span class="wish-card-prompt">Tap to reveal ✦</span>
+            <p class="wish-card-msg">May your heart stay calm in busy moments and your mind always feel light, clear, and deeply grateful.</p>
+          </button>
+
+          <button type="button" class="wish-card reveal" data-theme="sky" aria-expanded="false">
+            <div class="wish-card-top">
+              <span class="wish-emblem" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </span>
+              <span class="wish-index">04</span>
+            </div>
+            <h4 class="wish-card-title">Bright Success</h4>
+            <span class="wish-card-prompt">Tap to reveal ✦</span>
+            <p class="wish-card-msg">May every ounce of dedication turn into proud milestones and achievements that truly excite you.</p>
+          </button>
+
+          <button type="button" class="wish-card reveal" data-theme="mint" aria-expanded="false">
+            <div class="wish-card-top">
+              <span class="wish-emblem" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <span class="wish-index">05</span>
+            </div>
+            <h4 class="wish-card-title">Good Health</h4>
+            <span class="wish-card-prompt">Tap to reveal ✦</span>
+            <p class="wish-card-msg">Wishing you vibrant energy, resilience, and strength to enjoy every adventure waiting around the corner.</p>
+          </button>
+
+          <button type="button" class="wish-card reveal" data-theme="amber" aria-expanded="false">
+            <div class="wish-card-top">
+              <span class="wish-emblem" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              </span>
+              <span class="wish-index">06</span>
+            </div>
+            <h4 class="wish-card-title">Golden Moments</h4>
+            <span class="wish-card-prompt">Tap to reveal ✦</span>
+            <p class="wish-card-msg">May this year fill your story with unforgettable evenings, kind people, and memories worth keeping forever.</p>
+          </button>
+        </div>
+
+        <div class="next-chapter-wrap">
+          <button type="button" class="btn-ghost" data-nav="memories">
+            <span>Explore Memories Gallery</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           VIEW 3: MEMORIES (Elegant Placeholder Gallery + Lightbox)
+           =============================================================== -->
+      <section id="view-memories" class="view-section" aria-label="Memories Gallery">
+        <header class="section-head">
+          <div class="eyebrow">Gallery Showcase</div>
+          <h2 class="section-title gradient-text">Memories Gallery</h2>
+          <p class="section-desc">Curated placeholder frames ready to hold your favorite moments.</p>
+        </header>
+
+        <p class="memories-note reveal">
+          These are artistic sample placeholders. Swap any frame later by updating <code>MEMORIES_DATA</code> in <code>index.html</code> with your own root-level photo filenames.
+        </p>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+
+        <div class="next-chapter-wrap">
+          <button type="button" class="btn-luxury" data-nav="surprise" style="min-height:48px;padding:0 26px;font-size:0.8rem;">
+            <span>Open Final Surprise</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           VIEW 4: SURPRISE (Fireworks Finale Celebration)
+           =============================================================== -->
+      <section id="view-surprise" class="view-section" aria-label="Final Birthday Surprise">
+        <div class="finale-stage" id="finale-stage">
+          <canvas id="finale-canvas" aria-hidden="true"></canvas>
+
+          <div class="finale-content">
+            <svg class="finale-crest" role="img" aria-label="HBM Logo"><use href="#hbm-logo-crest"/></svg>
+            <h2 class="finale-title gradient-text">HAPPY<br>BIRTHDAY!</h2>
+            <p class="finale-sub">You deserve all the happiness in the world.</p>
+            <div class="finale-sig">
+              <span>A Special Wish From Shah Fahad</span>
+              <span class="sig-heart" aria-hidden="true">❤️</span>
+            </div>
+          </div>
+
+          <div class="finale-controls">
+            <button type="button" id="launch-fireworks-btn" class="btn-luxury" style="min-height:46px;padding:0 22px;font-size:0.78rem;">
+              Launch Fireworks
+            </button>
+            <button type="button" id="confetti-shower-btn" class="btn-ghost" style="min-height:46px;padding:0 20px;font-size:0.76rem;">
+              Confetti Shower
+            </button>
+            <button type="button" id="replay-opening-btn" class="btn-ghost" style="min-height:46px;padding:0 18px;font-size:0.76rem;">
+              Replay Intro
+            </button>
+          </div>
+          <p class="finale-tip">Tap anywhere on the night sky to launch a firework</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Android-First Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <div class="bottom-nav-inner">
+        <button type="button" class="nav-item is-active" data-nav="home" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/>
+          </svg>
+          <span>Home</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="wishes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span>Wishes</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="memories">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="m21 15-5-5L5 21"/>
+          </svg>
+          <span>Memories</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="surprise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2-6.3-4.6L5.7 21 8 13.8 2 9.4h7.6z"/>
+          </svg>
+          <span>Surprise</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===================================================================
+       INSTALL GUIDE MODAL (Smart Fallback When Native Prompt Unavailable)
+       =================================================================== -->
+  <div id="install-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <img src="/icon-192.png" alt="HBM App Icon" class="modal-app-icon">
+        <div>
+          <h3 id="install-modal-title" class="modal-title">Install HBM App</h3>
+          <p class="modal-subtitle">Progressive Web App · Works Offline</p>
+        </div>
+        <button type="button" id="install-modal-close" class="modal-close" aria-label="Close install guide">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-platform-tabs" role="tablist" aria-label="Select platform instructions">
+        <button type="button" class="platform-tab is-active" data-platform="android" role="tab" aria-selected="true">Android</button>
+        <button type="button" class="platform-tab" data-platform="ios" role="tab" aria-selected="false">iPhone / iPad</button>
+        <button type="button" class="platform-tab" data-platform="desktop" role="tab" aria-selected="false">Desktop</button>
+      </div>
+
+      <div id="install-steps-container" class="install-steps"></div>
+
+      <p class="install-os-note">
+        HBM installs directly as a standalone Progressive Web App (PWA) with its own home-screen icon, splash experience, and offline support — no APK download or app store required.
+      </p>
+
+      <button type="button" id="install-modal-ok" class="btn-luxury" style="width:100%;min-height:48px;">
+        Got It
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MEMORIES LIGHTBOX MODAL (Touch Swipe + Keyboard Arrows)
+       =================================================================== -->
+  <div id="lightbox-modal" class="modal-backdrop lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-sheet" id="lightbox-sheet">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+        <button type="button" id="lightbox-close" class="modal-close" aria-label="Close gallery preview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-img-wrap" id="lightbox-touch-area">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+      <div class="lightbox-nav">
+        <button type="button" id="lightbox-prev" class="icon-btn" aria-label="Previous frame">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="lightbox-caption-box">
+          <h4 id="lightbox-title" class="lightbox-title"></h4>
+          <p id="lightbox-caption" class="lightbox-caption"></p>
+        </div>
+        <button type="button" id="lightbox-next" class="icon-btn" aria-label="Next frame">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+     * HBM APPLICATION LOGIC — Vanilla ES2022, Zero Dependencies, Offline-Safe
+     * ===================================================================== */
+    (() => {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+       * 0. Easy Configuration (Swap audio file or placeholder photos here)
+       * ------------------------------------------------------------------- */
+      const CUSTOM_AUDIO_SRC = ''; // Optional: e.g. '/birthday-music.mp3' (placed in root HBM folder)
+      const BIRTHDAY = { year: 2009, month: 1, day: 7 }; // 07 January 2009
+      const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /**
+       * Helper to build artistic inline SVG data-URI placeholder posters.
+       * Replace any entry's `src` with a root-level filename like '/photo-1.jpg'.
+       */
+      function createArtPoster({ num, title, subtitle, c1, c2, c3, accent, motif }) {
+        const motifs = {
+          stars: `<g fill="${accent}" opacity="0.72">
+            <path d="M200 130 L207 153 L230 160 L207 167 L200 190 L193 167 L170 160 L193 153 Z"/>
+            <path d="M108 196 L112 208 L124 212 L112 216 L108 228 L104 216 L92 212 L104 208 Z" opacity="0.8"/>
+            <path d="M294 216 L298 228 L310 232 L298 236 L294 248 L290 236 L278 232 L290 228 Z" opacity="0.7"/>
+          </g>
+          <circle cx="200" cy="240" r="102" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="1.5"/>
+          <circle cx="200" cy="240" r="72" fill="none" stroke="${accent}" stroke-opacity="0.22" stroke-width="1"/>`,
+          moon: `<circle cx="212" cy="196" r="68" fill="${accent}" fill-opacity="0.88"/>
+          <circle cx="240" cy="178" r="58" fill="${c1}"/>
+          <circle cx="200" cy="200" r="118" fill="none" stroke="${accent}" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="4 8"/>`,
+          rings: `<g fill="none" stroke="${accent}" stroke-width="1.8" opacity="0.58">
+            <ellipse cx="200" cy="218" rx="112" ry="44" transform="rotate(-18 200 218)"/>
+            <ellipse cx="200" cy="218" rx="112" ry="44" transform="rotate(18 200 218)" stroke-opacity="0.4"/>
+            <circle cx="200" cy="218" r="38" fill="${accent}" fill-opacity="0.22"/>
+          </g>`,
+          bloom: `<g transform="translate(200,210)" fill="${accent}" fill-opacity="0.28" stroke="${accent}" stroke-opacity="0.6" stroke-width="1.4">
+            <ellipse rx="24" ry="72" transform="rotate(0)"/>
+            <ellipse rx="24" ry="72" transform="rotate(45)"/>
+            <ellipse rx="24" ry="72" transform="rotate(90)"/>
+            <ellipse rx="24" ry="72" transform="rotate(135)"/>
+            <circle r="14" fill="${accent}" fill-opacity="0.9"/>
+          </g>`,
+          horizon: `<circle cx="200" cy="222" r="58" fill="${accent}" fill-opacity="0.82"/>
+          <path d="M0 248 Q100 226 200 248 T400 248 L400 500 L0 500 Z" fill="#080518" fill-opacity="0.72"/>
+          <path d="M0 272 Q120 256 200 274 T400 270 L400 500 L0 500 Z" fill="${c1}" fill-opacity="0.65"/>`,
+          prism: `<g transform="translate(200,206)" fill="none" stroke="${accent}" stroke-width="2">
+            <polygon points="0,-82 72,46 -72,46" fill="${accent}" fill-opacity="0.14"/>
+            <polygon points="0,-54 48,32 -48,32" stroke-opacity="0.6"/>
+            <circle cx="0" cy="6" r="10" fill="${accent}"/>
+          </g>`
+        };
+
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="52%" stop-color="${c2}"/>
+              <stop offset="100%" stop-color="${c3}"/>
+            </linearGradient>
+            <radialGradient id="gl" cx="50%" cy="38%" r="48%">
+              <stop offset="0%" stop-color="${accent}" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#g)"/>
+          <rect width="400" height="500" fill="url(#gl)"/>
+          <rect x="18" y="18" width="364" height="464" rx="20" fill="none" stroke="${accent}" stroke-opacity="0.28" stroke-width="1.2"/>
+          ${motifs[motif] || motifs.stars}
+          <g fill="#fff8e8" opacity="0.65">
+            <circle cx="64" cy="86" r="2"/><circle cx="332" cy="94" r="1.8"/><circle cx="318" cy="340" r="2.2"/>
+            <circle cx="82" cy="328" r="1.6"/><circle cx="136" cy="70" r="1.4"/><circle cx="272" cy="78" r="1.5"/>
+          </g>
+          <text x="200" y="388" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" letter-spacing="2" fill="#fffaf0">${title}</text>
+          <text x="200" y="418" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" letter-spacing="3.5" fill="${accent}" opacity="0.9">${subtitle.toUpperCase()}</text>
+          <text x="200" y="454" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" letter-spacing="3" fill="#ffffff" opacity="0.48">FRAME ${num} · SAMPLE</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      const MEMORIES_DATA = [
+        {
+          id: 'frame-01',
+          num: '01',
+          title: 'Starlit Horizon',
+          caption: 'Sample placeholder · Replace with photo 1',
+          src: createArtPoster({ num: '01', title: 'Starlit Horizon', subtitle: 'Future Memory', c1: '#1d1044', c2: '#0f0a2b', c3: '#2c1147', accent: '#f6d784', motif: 'stars' })
+        },
+        {
+          id: 'frame-02',
+          num: '02',
+          title: 'Midnight Crescent',
+          caption: 'Sample placeholder · Replace with photo 2',
+          src: createArtPoster({ num: '02', title: 'Midnight Crescent', subtitle: 'Future Memory', c1: '#17133a', c2: '#0d0924', c3: '#3c1747', accent: '#f9a8d4', motif: 'moon' })
+        },
+        {
+          id: 'frame-03',
+          num: '03',
+          title: 'Celestial Orbit',
+          caption: 'Sample placeholder · Replace with photo 3',
+          src: createArtPoster({ num: '03', title: 'Celestial Orbit', subtitle: 'Future Memory', c1: '#12183f', c2: '#180d3a', c3: '#090617', accent: '#c4b5fd', motif: 'rings' })
+        },
+        {
+          id: 'frame-04',
+          num: '04',
+          title: 'Velvet Bloom',
+          caption: 'Sample placeholder · Replace with photo 4',
+          src: createArtPoster({ num: '04', title: 'Velvet Bloom', subtitle: 'Future Memory', c1: '#311145', c2: '#1a0a2e', c3: '#0c061d', accent: '#fbcfe8', motif: 'bloom' })
+        },
+        {
+          id: 'frame-05',
+          num: '05',
+          title: 'Golden Dusk',
+          caption: 'Sample placeholder · Replace with photo 5',
+          src: createArtPoster({ num: '05', title: 'Golden Dusk', subtitle: 'Future Memory', c1: '#28144a', c2: '#441a4a', c3: '#140826', accent: '#fde68a', motif: 'horizon' })
+        },
+        {
+          id: 'frame-06',
+          num: '06',
+          title: 'Prism Chapter',
+          caption: 'Sample placeholder · Replace with photo 6',
+          src: createArtPoster({ num: '06', title: 'Prism Chapter', subtitle: 'Future Memory', c1: '#0e173a', c2: '#23114a', c3: '#160829', accent: '#bae6fd', motif: 'prism' })
+        }
+      ];
+
+      /* -------------------------------------------------------------------
+       * 1. Utilities (Toast, Haptics, Safe Element Refs)
+       * ------------------------------------------------------------------- */
+      const $ = (sel, ctx = document) => ctx.querySelector(sel);
+      const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+      let toastTimer = null;
+      function showToast(msg, duration = 2800) {
+        const el = $('#toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('is-open');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('is-open'), duration);
+      }
+
+      function haptic(ms = 14) {
+        try {
+          if (navigator.vibrate) navigator.vibrate(ms);
+        } catch (_) { /* ignore */ }
+      }
+
+      /* -------------------------------------------------------------------
+       * 2. Ambient Starfield & Burst Particle Engine (#ambient-canvas)
+       * ------------------------------------------------------------------- */
+      const ambientCanvas = $('#ambient-canvas');
+      const aCtx = ambientCanvas.getContext('2d');
+      let aW = 0, aH = 0, aDpr = 1;
+      const stars = [];
+      const bursts = [];
+      const ambientColors = ['#fff6d6', '#f6d784', '#f472b6', '#c4b5fd', '#bae6fd'];
+
+      function resizeAmbient() {
+        aDpr = Math.min(window.devicePixelRatio || 1, 2);
+        aW = window.innerWidth;
+        aH = window.innerHeight;
+        ambientCanvas.width = Math.round(aW * aDpr);
+        ambientCanvas.height = Math.round(aH * aDpr);
+        aCtx.setTransform(aDpr, 0, 0, aDpr, 0, 0);
+
+        const targetCount = Math.min(72, Math.max(28, Math.floor((aW * aH) / 14000)));
+        if (stars.length === 0) {
+          for (let i = 0; i < targetCount; i++) {
+            stars.push({
+              x: Math.random() * aW,
+              y: Math.random() * aH,
+              r: Math.random() * 1.7 + 0.5,
+              vx: (Math.random() - 0.5) * 0.14,
+              vy: -Math.random() * 0.22 - 0.05,
+              twinkle: Math.random() * Math.PI * 2,
+              speed: Math.random() * 0.025 + 0.012,
+              color: ambientColors[i % ambientColors.length]
+            });
+          }
+        }
+      }
+
+      function spawnBurst(x, y, count = 48, power = 6.2) {
+        const capped = REDUCED_MOTION ? Math.min(count, 16) : count;
+        for (let i = 0; i < capped; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = (Math.random() * 0.78 + 0.22) * power;
+          bursts.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (Math.random() * 1.5),
+            size: Math.random() * 3.8 + 1.8,
+            alpha: 1,
+            decay: Math.random() * 0.014 + 0.012,
+            gravity: 0.095,
+            rot: Math.random() * Math.PI,
+            vrot: (Math.random() - 0.5) * 0.22,
+            shape: i % 3 === 0 ? 'rect' : 'circle',
+            color: ambientColors[Math.floor(Math.random() * ambientColors.length)]
+          });
+        }
+      }
+
+      function spawnConfetti(count = 70) {
+        const capped = REDUCED_MOTION ? 20 : count;
+        for (let i = 0; i < capped; i++) {
+          bursts.push({
+            x: Math.random() * aW,
+            y: -12 - Math.random() * 40,
+            vx: (Math.random() - 0.5) * 3.2,
+            vy: Math.random() * 2.8 + 2.2,
+            size: Math.random() * 5 + 3,
+            alpha: 1,
+            decay: Math.random() * 0.0055 + 0.004,
+            gravity: 0.032,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.16,
+            shape: 'rect',
+            color: ambientColors[Math.floor(Math.random() * ambientColors.length)]
+          });
+        }
+      }
+
+      let ambientRaf = null;
+      function tickAmbient() {
+        if (document.hidden) {
+          ambientRaf = null;
+          return;
+        }
+        aCtx.clearRect(0, 0, aW, aH);
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          if (!REDUCED_MOTION) {
+            s.x += s.vx;
+            s.y += s.vy;
+            s.twinkle += s.speed;
+            if (s.y < -6) { s.y = aH + 6; s.x = Math.random() * aW; }
+            if (s.x < -6) s.x = aW + 6;
+            if (s.x > aW + 6) s.x = -6;
+          }
+          const alpha = 0.28 + 0.58 * (0.5 + 0.5 * Math.sin(s.twinkle));
+          aCtx.globalAlpha = alpha;
+          aCtx.fillStyle = s.color;
+          aCtx.beginPath();
+          aCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          aCtx.fill();
+        }
+
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const p = bursts[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.vx *= 0.992;
+          p.alpha -= p.decay;
+          p.rot += p.vrot;
+          if (p.alpha <= 0 || p.y > aH + 40) {
+            bursts.splice(i, 1);
+            continue;
+          }
+          aCtx.save();
+          aCtx.globalAlpha = Math.max(0, p.alpha);
+          aCtx.fillStyle = p.color;
+          aCtx.translate(p.x, p.y);
+          aCtx.rotate(p.rot);
+          if (p.shape === 'rect') {
+            aCtx.fillRect(-p.size, -p.size * 0.45, p.size * 2, p.size * 0.9);
+          } else {
+            aCtx.beginPath();
+            aCtx.arc(0, 0, p.size * 0.58, 0, Math.PI * 2);
+            aCtx.fill();
+          }
+          aCtx.restore();
+        }
+
+        aCtx.globalAlpha = 1;
+        ambientRaf = requestAnimationFrame(tickAmbient);
+      }
+
+      resizeAmbient();
+      window.addEventListener('resize', resizeAmbient, { passive: true });
+      ambientRaf = requestAnimationFrame(tickAmbient);
+
+      /* -------------------------------------------------------------------
+       * 3. Dynamic Birthday Age & Countdown Badge
+       * ------------------------------------------------------------------- */
+      function updateMilestoneInfo() {
+        const now = new Date();
+        const thisYearBday = new Date(now.getFullYear(), BIRTHDAY.month - 1, BIRTHDAY.day);
+        const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+        let nextBday = thisYearBday;
+        let isToday = thisYearBday.getTime() === startToday.getTime();
+        if (thisYearBday < startToday) {
+          nextBday = new Date(now.getFullYear() + 1, BIRTHDAY.month - 1, BIRTHDAY.day);
+        }
+
+        const turningAge = nextBday.getFullYear() - BIRTHDAY.year;
+        const diffDays = Math.ceil((nextBday - startToday) / (1000 * 60 * 60 * 24));
+
+        const ageEl = $('#milestone-age');
+        const cdEl = $('#milestone-countdown');
+        if (ageEl) ageEl.textContent = String(turningAge);
+        if (cdEl) {
+          if (isToday) {
+            cdEl.innerHTML = '<strong>Today is the Day!</strong>';
+          } else if (diffDays === 1) {
+            cdEl.innerHTML = '<strong>Tomorrow!</strong> · 07 Jan';
+          } else {
+            cdEl.innerHTML = `<strong>${diffDays} days</strong> to 07 Jan`;
+          }
+        }
+      }
+      updateMilestoneInfo();
+
+      /* -------------------------------------------------------------------
+       * 4. Cinematic Opening Experience & Reveal Transition
+       * ------------------------------------------------------------------- */
+      const openingScreen = $('#opening-screen');
+      const appShell = $('#app-shell');
+      const openBtn = $('#open-surprise-btn');
+      let hasEnteredApp = false;
+
+      function enterApp({ instant = false, targetView = 'home' } = {}) {
+        hasEnteredApp = true;
+        document.body.classList.remove('lock-scroll');
+        appShell.classList.add('is-visible');
+        appShell.setAttribute('aria-hidden', 'false');
+
+        if (instant) {
+          openingScreen.classList.add('is-hidden');
+          appShell.classList.add('is-entered');
+          navigateTo(targetView, { silentScroll: true });
+          observeReveals();
+          return;
+        }
+
+        haptic(28);
+        const rect = openBtn.getBoundingClientRect();
+        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 72, 8.2);
+        spawnBurst(window.innerWidth / 2, window.innerHeight * 0.34, 42, 6.2);
+        openingScreen.classList.add('is-bursting');
+
+        setTimeout(() => {
+          openingScreen.classList.add('is-leaving');
+          requestAnimationFrame(() => {
+            appShell.classList.add('is-entered');
+            navigateTo(targetView, { silentScroll: true });
+            observeReveals();
+          });
+        }, 320);
+
+        setTimeout(() => {
+          openingScreen.classList.add('is-hidden');
+          openingScreen.classList.remove('is-bursting');
+          spawnConfetti(52);
+        }, 1100);
+      }
+
+      function replayOpening() {
+        haptic(16);
+        closeAudioPanel();
+        stopFinaleLoop();
+        openingScreen.classList.remove('is-hidden', 'is-leaving', 'is-bursting');
+        appShell.classList.remove('is-entered');
+        document.body.classList.add('lock-scroll');
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        setTimeout(() => {
+          appShell.classList.remove('is-visible');
+          appShell.setAttribute('aria-hidden', 'true');
+          hasEnteredApp = false;
+        }, 550);
+      }
+
+      openBtn.addEventListener('click', () => enterApp({ targetView: 'home' }));
+      $('#replay-opening-btn').addEventListener('click', replayOpening);
+
+      /* -------------------------------------------------------------------
+       * 5. Navigation & Scroll Reveal
+       * ------------------------------------------------------------------- */
+      const VIEWS = ['home', 'wishes', 'memories', 'surprise'];
+      let currentView = 'home';
+
+      function navigateTo(view, { silentScroll = false } = {}) {
+        const target = VIEWS.includes(view) ? view : 'home';
+        currentView = target;
+
+        $$('.view-section').forEach((sec) => {
+          sec.classList.toggle('is-active', sec.id === `view-${target}`);
+        });
+
+        $$('.bottom-nav .nav-item').forEach((btn) => {
+          const active = btn.dataset.nav === target;
+          btn.classList.toggle('is-active', active);
+          if (active) btn.setAttribute('aria-current', 'page');
+          else btn.removeAttribute('aria-current');
+        });
+
+        if (history.replaceState) {
+          history.replaceState(null, '', target === 'home' ? '#home' : `#${target}`);
+        }
+
+        if (!silentScroll) {
+          window.scrollTo({ top: 0, behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+        }
+
+        if (target === 'surprise') {
+          startFinaleLoop();
+          explodeRocket(fW * 0.24, fH * 0.22, fwPalettes[0]);
+          explodeRocket(fW * 0.76, fH * 0.2, fwPalettes[1]);
+          launchVolley(2);
+        } else {
+          stopFinaleLoop();
+        }
+
+        observeReveals();
+      }
+
+      document.addEventListener('click', (e) => {
+        const navTrigger = e.target.closest('[data-nav]');
+        if (navTrigger) {
+          haptic(10);
+          navigateTo(navTrigger.dataset.nav);
+        }
+      });
+
+      let revealObserver = null;
+      function observeReveals() {
+        const activeSection = $(`#view-${currentView}`);
+        if (!activeSection) return;
+        const targets = $$('.reveal', activeSection);
+
+        if (!('IntersectionObserver' in window) || REDUCED_MOTION) {
+          targets.forEach((el) => el.classList.add('is-revealed'));
+          return;
+        }
+
+        if (!revealObserver) {
+          revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
+        }
+
+        targets.forEach((el) => {
+          if (!el.classList.contains('is-revealed')) {
+            revealObserver.observe(el);
+          }
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 6. Interactive Birthday Cake (5 Candles + Celebration)
+       * ------------------------------------------------------------------- */
+      const candleEls = $$('#birthday-cake-svg .candle-hit');
+      const cakeStatus = $('#cake-status');
+      const blowAllBtn = $('#blow-candles-btn');
+      const relightBtn = $('#relight-candles-btn');
+
+      function getLitCount() {
+        return candleEls.filter((c) => !c.classList.contains('is-out')).length;
+      }
+
+      function updateCakeUI() {
+        const lit = getLitCount();
+        if (lit === 0) {
+          cakeStatus.textContent = '✨ Wish sent to the stars! Happy Birthday!';
+          cakeStatus.classList.add('is-celebrating');
+          blowAllBtn.hidden = true;
+          relightBtn.hidden = false;
+        } else {
+          cakeStatus.textContent = lit === 1
+            ? '1 candle left — tap it for the final wish!'
+            : `${lit} candles glowing — close your eyes & make a wish!`;
+          cakeStatus.classList.remove('is-celebrating');
+          blowAllBtn.hidden = false;
+          relightBtn.hidden = true;
+        }
+      }
+
+      function extinguishCandle(candleEl, triggerCelebration = true) {
+        if (candleEl.classList.contains('is-out')) return;
+        candleEl.classList.add('is-out');
+        candleEl.setAttribute('aria-pressed', 'true');
+        haptic(16);
+
+        const r = candleEl.getBoundingClientRect();
+        spawnBurst(r.left + r.width / 2, r.top + 18, 16, 3.6);
+
+        if (triggerCelebration && getLitCount() === 0) {
+          celebrateAllOut();
+        }
+        updateCakeUI();
+      }
+
+      function celebrateAllOut() {
+        haptic(40);
+        const cakeRect = $('#birthday-cake-svg').getBoundingClientRect();
+        spawnBurst(cakeRect.left + cakeRect.width / 2, cakeRect.top + cakeRect.height * 0.25, 76, 8);
+        spawnConfetti(84);
+        showToast('Happy Birthday! May all your wishes come true ✨', 3400);
+      }
+
+      candleEls.forEach((el) => {
+        el.setAttribute('aria-pressed', 'false');
+        el.addEventListener('click', () => extinguishCandle(el, true));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            extinguishCandle(el, true);
+          }
+        });
+      });
+
+      blowAllBtn.addEventListener('click', () => {
+        const remaining = candleEls.filter((c) => !c.classList.contains('is-out'));
+        if (!remaining.length) return;
+        remaining.forEach((el, idx) => {
+          setTimeout(() => extinguishCandle(el, false), idx * 120);
+        });
+        setTimeout(() => {
+          celebrateAllOut();
+          updateCakeUI();
+        }, remaining.length * 120 + 60);
+      });
+
+      relightBtn.addEventListener('click', () => {
+        haptic(18);
+        candleEls.forEach((el) => {
+          el.classList.remove('is-out');
+          el.setAttribute('aria-pressed', 'false');
+        });
+        updateCakeUI();
+        showToast('Candles relit — make another wish!');
+      });
+
+      /* -------------------------------------------------------------------
+       * 7. Special Wishes Interactive Cards
+       * ------------------------------------------------------------------- */
+      $$('#wish-cards-grid .wish-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const isOpen = card.classList.toggle('is-open');
+          card.setAttribute('aria-expanded', String(isOpen));
+          haptic(14);
+          if (isOpen) {
+            const rect = card.getBoundingClientRect();
+            spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18, 4.1);
+          }
+        });
+      });
+
+      /* -------------------------------------------------------------------
+       * 8. Memories Gallery & Touch-Swipe Lightbox
+       * ------------------------------------------------------------------- */
+      const galleryGrid = $('#gallery-grid');
+      const lightboxModal = $('#lightbox-modal');
+      const lightboxImg = $('#lightbox-img');
+      const lightboxTitle = $('#lightbox-title');
+      const lightboxCaption = $('#lightbox-caption');
+      let lightboxIndex = 0;
+
+      MEMORIES_DATA.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'memory-card reveal';
+        btn.setAttribute('aria-label', `Open ${item.title}`);
+        btn.innerHTML = `
+          <div class="memory-frame">
+            <img src="${item.src}" alt="${item.title} — ${item.caption}" loading="lazy" decoding="async">
+            <span class="memory-badge">${item.num}</span>
+          </div>
+          <div class="memory-meta">
+            <h3 class="memory-title">${item.title}</h3>
+            <p class="memory-caption">${item.caption}</p>
+          </div>`;
+        btn.addEventListener('click', () => openLightbox(idx));
+        galleryGrid.appendChild(btn);
+      });
+
+      function renderLightbox() {
+        const item = MEMORIES_DATA[lightboxIndex];
+        lightboxImg.src = item.src;
+        lightboxImg.alt = `${item.title} — ${item.caption}`;
+        lightboxTitle.textContent = item.title;
+        lightboxCaption.textContent = item.caption;
+      }
+
+      function openLightbox(idx) {
+        lightboxIndex = idx;
+        renderLightbox();
+        lightboxModal.classList.add('is-open');
+        haptic(12);
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.remove('is-open');
+      }
+
+      function stepLightbox(delta) {
+        lightboxIndex = (lightboxIndex + delta + MEMORIES_DATA.length) % MEMORIES_DATA.length;
+        renderLightbox();
+        haptic(10);
+      }
+
+      $('#lightbox-close').addEventListener('click', closeLightbox);
+      $('#lightbox-prev').addEventListener('click', () => stepLightbox(-1));
+      $('#lightbox-next').addEventListener('click', () => stepLightbox(1));
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+
+      // Touch swipe navigation on lightbox
+      let touchStartX = 0;
+      const touchArea = $('#lightbox-touch-area');
+      touchArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      touchArea.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 42) {
+          stepLightbox(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
+      /* -------------------------------------------------------------------
+       * 9. Fireworks Finale Engine (#finale-canvas)
+       * ------------------------------------------------------------------- */
+      const finaleStage = $('#finale-stage');
+      const finaleCanvas = $('#finale-canvas');
+      const fCtx = finaleCanvas.getContext('2d');
+      let fW = 0, fH = 0, fDpr = 1;
+      let finaleRaf = null;
+      let autoFireTimer = null;
+      const rockets = [];
+      const sparks = [];
+      const fwPalettes = [
+        ['#fff6d6', '#f6d784', '#f59e0b'],
+        ['#fbcfe8', '#f472b6', '#ec4899'],
+        ['#ede9fe', '#c4b5fd', '#8b5cf6'],
+        ['#e0f2fe', '#7dd3fc', '#f6d784']
+      ];
+
+      function resizeFinale() {
+        const rect = finaleStage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        fDpr = Math.min(window.devicePixelRatio || 1, 2);
+        fW = rect.width;
+        fH = rect.height;
+        finaleCanvas.width = Math.round(fW * fDpr);
+        finaleCanvas.height = Math.round(fH * fDpr);
+        fCtx.setTransform(fDpr, 0, 0, fDpr, 0, 0);
+      }
+
+      function launchRocket(targetX, targetY) {
+        if (!fW || !fH) resizeFinale();
+        const x = targetX ?? (fW * (0.18 + Math.random() * 0.64));
+        const tx = x + (Math.random() - 0.5) * 40;
+        const ty = targetY ?? (fH * (0.14 + Math.random() * 0.36));
+        rockets.push({
+          x,
+          y: fH + 10,
+          vx: (tx - x) / 36,
+          vy: (ty - (fH + 10)) / 36,
+          life: 36,
+          palette: fwPalettes[Math.floor(Math.random() * fwPalettes.length)]
+        });
+      }
+
+      function explodeRocket(x, y, palette) {
+        const count = REDUCED_MOTION ? 26 : 58;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
+          const speed = Math.random() * 4.2 + 1.6;
+          sparks.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: Math.random() * 2.2 + 1.2,
+            alpha: 1,
+            decay: Math.random() * 0.014 + 0.012,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+      }
+
+      function launchVolley(count = 3) {
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => launchRocket(), i * 280);
+        }
+      }
+
+      function tickFinale() {
+        if (currentView !== 'surprise' || document.hidden) {
+          finaleRaf = null;
+          return;
+        }
+        fCtx.fillStyle = 'rgba(7, 4, 18, 0.22)';
+        fCtx.fillRect(0, 0, fW, fH);
+
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.x += r.vx;
+          r.y += r.vy;
+          r.life -= 1;
+
+          fCtx.fillStyle = r.palette[0];
+          fCtx.beginPath();
+          fCtx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+          fCtx.fill();
+
+          if (r.life <= 0) {
+            explodeRocket(r.x, r.y, r.palette);
+            rockets.splice(i, 1);
+          }
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vx *= 0.965;
+          s.vy = s.vy * 0.965 + 0.055;
+          s.alpha -= s.decay;
+
+          if (s.alpha <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          fCtx.globalAlpha = Math.max(0, s.alpha);
+          fCtx.fillStyle = s.color;
+          fCtx.beginPath();
+          fCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          fCtx.fill();
+        }
+        fCtx.globalAlpha = 1;
+        finaleRaf = requestAnimationFrame(tickFinale);
+      }
+
+      function startFinaleLoop() {
+        resizeFinale();
+        if (!finaleRaf) finaleRaf = requestAnimationFrame(tickFinale);
+        clearInterval(autoFireTimer);
+        if (!REDUCED_MOTION) {
+          autoFireTimer = setInterval(() => {
+            if (currentView === 'surprise' && !document.hidden) {
+              launchRocket();
+            }
+          }, 1850);
+        }
+      }
+
+      function stopFinaleLoop() {
+        if (finaleRaf) {
+          cancelAnimationFrame(finaleRaf);
+          finaleRaf = null;
+        }
+        clearInterval(autoFireTimer);
+        autoFireTimer = null;
+      }
+
+      window.addEventListener('resize', () => {
+        if (currentView === 'surprise') resizeFinale();
+      }, { passive: true });
+
+      finaleCanvas.addEventListener('pointerdown', (e) => {
+        const rect = finaleCanvas.getBoundingClientRect();
+        launchRocket(e.clientX - rect.left, Math.max(40, e.clientY - rect.top));
+        haptic(12);
+      });
+
+      $('#launch-fireworks-btn').addEventListener('click', () => {
+        haptic(24);
+        launchVolley(4);
+      });
+
+      $('#confetti-shower-btn').addEventListener('click', () => {
+        haptic(24);
+        spawnConfetti(96);
+        showToast('Confetti shower launched! 🎉');
+      });
+
+      /* -------------------------------------------------------------------
+       * 10. Real PWA Installation Handling (beforeinstallprompt + appinstalled)
+       * ------------------------------------------------------------------- */
+      const installBtn = $('#install-app-btn');
+      const installBtnLabel = $('#install-btn-label');
+      const installModal = $('#install-modal');
+      const installStepsEl = $('#install-steps-container');
+      let deferredPrompt = null;
+
+      function isStandaloneMode() {
+        return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+          || window.navigator.standalone === true;
+      }
+
+      function detectPlatform() {
+        const ua = navigator.userAgent || '';
+        if (/iphone|ipad|ipod/i.test(ua)) return 'ios';
+        if (/android/i.test(ua)) return 'android';
+        return 'desktop';
+      }
+
+      const PLATFORM_STEPS = {
+        android: [
+          'Open HBM in <strong>Google Chrome</strong> (or Edge / Samsung Internet) over HTTPS.',
+          'Tap the browser menu button (<strong>⋮</strong>) in the top-right corner.',
+          'Select <strong>Install app</strong> or <strong>Add to Home screen</strong>, then confirm.'
+        ],
+        ios: [
+          'Open HBM in <strong>Safari</strong> on your iPhone or iPad.',
+          'Tap the <strong>Share</strong> button at the bottom of the screen.',
+          'Scroll down and choose <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.'
+        ],
+        desktop: [
+          'Open HBM in <strong>Chrome</strong> or <strong>Microsoft Edge</strong>.',
+          'Click the <strong>Install HBM</strong> icon on the right side of the address bar.',
+          'Confirm installation to launch HBM in its own standalone window.'
+        ]
+      };
+
+      function renderPlatformSteps(platform) {
+        $$('.platform-tab').forEach((tab) => {
+          const active = tab.dataset.platform === platform;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+        installStepsEl.innerHTML = PLATFORM_STEPS[platform]
+          .map((text, i) => `
+            <div class="install-step">
+              <span class="install-step-num">${i + 1}</span>
+              <span>${text}</span>
+            </div>`)
+          .join('');
+      }
+
+      function updateInstallUI() {
+        if (isStandaloneMode()) {
+          installBtn.classList.add('is-installed');
+          installBtnLabel.textContent = 'Installed';
+          installBtn.setAttribute('aria-label', 'HBM App is installed');
+        } else {
+          installBtn.classList.remove('is-installed');
+          installBtnLabel.textContent = 'Install App';
+          installBtn.setAttribute('aria-label', 'Install HBM App');
+        }
+      }
+
+      function openInstallGuide() {
+        renderPlatformSteps(detectPlatform());
+        installModal.classList.add('is-open');
+      }
+
+      function closeInstallGuide() {
+        installModal.classList.remove('is-open');
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        updateInstallUI();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        installBtn.classList.add('is-installed');
+        installBtnLabel.textContent = 'Installed';
+        spawnConfetti(60);
+        showToast('HBM installed on your device! Open it anytime offline ✨', 3600);
+      });
+
+      installBtn.addEventListener('click', async () => {
+        haptic(18);
+        if (isStandaloneMode()) {
+          showToast('HBM is already installed on your device.');
+          return;
+        }
+        if (deferredPrompt) {
+          try {
+            await deferredPrompt.prompt();
+            const choice = await deferredPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              showToast('Installing HBM to your home screen…');
+            } else {
+              showToast('Installation cancelled. You can install anytime.');
+            }
+          } catch (_) {
+            openInstallGuide();
+          } finally {
+            deferredPrompt = null;
+          }
+          return;
+        }
+        openInstallGuide();
+      });
+
+      $$('.platform-tab').forEach((tab) => {
+        tab.addEventListener('click', () => renderPlatformSteps(tab.dataset.platform));
+      });
+      $('#install-modal-close').addEventListener('click', closeInstallGuide);
+      $('#install-modal-ok').addEventListener('click', closeInstallGuide);
+      installModal.addEventListener('click', (e) => {
+        if (e.target === installModal) closeInstallGuide();
+      });
+
+      updateInstallUI();
+
+      /* -------------------------------------------------------------------
+       * 11. Optional User-Initiated Audio Controls (Graceful Offline Fallback)
+       * ------------------------------------------------------------------- */
+      const audioToggleBtn = $('#audio-toggle-btn');
+      const audioPanel = $('#audio-panel');
+      const audioPlayBtn = $('#audio-play-btn');
+      const audioPlayLabel = $('#audio-play-label');
+      const audioPlayIcon = $('#audio-play-icon');
+      const audioMuteBtn = $('#audio-mute-btn');
+      const audioMuteLabel = $('#audio-mute-label');
+      const audioStatusText = $('#audio-status-text');
+      const audioVolume = $('#audio-volume');
+      const audioVolumePct = $('#audio-volume-pct');
+
+      let isMusicPlaying = false;
+      let isMusicMuted = false;
+      let customAudioEl = null;
+      let audioCtx = null;
+      let masterGain = null;
+      let melodyTimer = null;
+      let melodyStep = 0;
+
+      // Soft celestial birthday-inspired music box notes (Hz)
+      const MELODY = [
+        { f: 261.63, d: 0.42 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.65 }, { f: 261.63, d: 0.65 },
+        { f: 349.23, d: 0.65 }, { f: 329.63, d: 1.1 },
+        { f: 261.63, d: 0.42 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.65 }, { f: 261.63, d: 0.65 },
+        { f: 392.00, d: 0.65 }, { f: 349.23, d: 1.1 },
+        { f: 261.63, d: 0.42 }, { f: 261.63, d: 0.25 }, { f: 523.25, d: 0.65 }, { f: 440.00, d: 0.65 },
+        { f: 349.23, d: 0.6 },  { f: 329.63, d: 0.6 },  { f: 293.66, d: 0.95 },
+        { f: 466.16, d: 0.42 }, { f: 466.16, d: 0.25 }, { f: 440.00, d: 0.65 }, { f: 349.23, d: 0.65 },
+        { f: 392.00, d: 0.65 }, { f: 349.23, d: 1.2 }
+      ];
+
+      function currentGainValue() {
+        return isMusicMuted ? 0 : (Number(audioVolume.value) / 100) * 0.14;
+      }
+
+      function updateAudioUI() {
+        audioToggleBtn.classList.toggle('is-playing', isMusicPlaying && !isMusicMuted);
+        audioPlayLabel.textContent = isMusicPlaying ? 'Pause' : 'Play';
+        audioPlayIcon.innerHTML = isMusicPlaying
+          ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+          : '<path d="M8 5v14l11-7z"/>';
+        audioMuteLabel.textContent = isMusicMuted ? 'Unmute' : 'Mute';
+        audioMuteBtn.setAttribute('aria-pressed', String(isMusicMuted));
+        audioVolumePct.textContent = `${audioVolume.value}%`;
+
+        if (!isMusicPlaying) {
+          audioStatusText.textContent = CUSTOM_AUDIO_SRC ? 'Paused · Ready' : 'Paused · Built-in gentle chime';
+        } else if (isMusicMuted) {
+          audioStatusText.textContent = 'Playing · Muted';
+        } else {
+          audioStatusText.textContent = CUSTOM_AUDIO_SRC ? 'Playing · Custom track' : 'Playing · Ambient music box';
+        }
+      }
+
+      function playChimeNote() {
+        if (!isMusicPlaying || !audioCtx || !masterGain) return;
+        const note = MELODY[melodyStep % MELODY.length];
+        melodyStep += 1;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const overtone = audioCtx.createOscillator();
+        const env = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(note.f, now);
+        overtone.type = 'triangle';
+        overtone.frequency.setValueAtTime(note.f * 2, now);
+
+        const overGain = audioCtx.createGain();
+        overGain.gain.setValueAtTime(0.18, now);
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.exponentialRampToValueAtTime(1.0, now + 0.03);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + note.d * 1.45);
+
+        osc.connect(env);
+        overtone.connect(overGain);
+        overGain.connect(env);
+        env.connect(masterGain);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + note.d * 1.5);
+        overtone.stop(now + note.d * 1.5);
+
+        melodyTimer = setTimeout(playChimeNote, Math.max(260, note.d * 780));
+      }
+
+      async function startMusic() {
+        if (CUSTOM_AUDIO_SRC) {
+          try {
+            if (!customAudioEl) {
+              customAudioEl = new Audio(CUSTOM_AUDIO_SRC);
+              customAudioEl.loop = true;
+              customAudioEl.addEventListener('error', () => {
+                showToast('Custom audio file not found — switched to built-in chime.');
+                customAudioEl = null;
+                startSynthMusic();
+              }, { once: true });
+            }
+            customAudioEl.volume = isMusicMuted ? 0 : Number(audioVolume.value) / 100;
+            await customAudioEl.play();
+            isMusicPlaying = true;
+            updateAudioUI();
+            return;
+          } catch (_) {
+            // Fall through gracefully to offline built-in chime
+          }
+        }
+        startSynthMusic();
+      }
+
+      function startSynthMusic() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) {
+            showToast('Audio playback is not supported on this browser.');
+            return;
+          }
+          if (!audioCtx) {
+            audioCtx = new AC();
+            masterGain = audioCtx.createGain();
+            masterGain.connect(audioCtx.destination);
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          masterGain.gain.setValueAtTime(currentGainValue(), audioCtx.currentTime);
+          isMusicPlaying = true;
+          clearTimeout(melodyTimer);
+          playChimeNote();
+          updateAudioUI();
+        } catch (_) {
+          showToast('Unable to start audio right now.');
+        }
+      }
+
+      function pauseMusic() {
+        isMusicPlaying = false;
+        clearTimeout(melodyTimer);
+        if (customAudioEl) customAudioEl.pause();
+        updateAudioUI();
+      }
+
+      function closeAudioPanel() {
+        audioPanel.classList.remove('is-open');
+        audioToggleBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      audioToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = audioPanel.classList.toggle('is-open');
+        audioToggleBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      $('#audio-close-btn').addEventListener('click', closeAudioPanel);
+
+      document.addEventListener('click', (e) => {
+        if (audioPanel.classList.contains('is-open') && !audioPanel.contains(e.target) && !audioToggleBtn.contains(e.target)) {
+          closeAudioPanel();
+        }
+      });
+
+      audioPlayBtn.addEventListener('click', () => {
+        haptic(12);
+        if (isMusicPlaying) pauseMusic();
+        else startMusic();
+      });
+
+      audioMuteBtn.addEventListener('click', () => {
+        isMusicMuted = !isMusicMuted;
+        if (masterGain && audioCtx) {
+          masterGain.gain.setValueAtTime(currentGainValue(), audioCtx.currentTime);
+        }
+        if (customAudioEl) {
+          customAudioEl.volume = isMusicMuted ? 0 : Number(audioVolume.value) / 100;
+        }
+        updateAudioUI();
+      });
+
+      audioVolume.addEventListener('input', () => {
+        if (isMusicMuted && Number(audioVolume.value) > 0) isMusicMuted = false;
+        if (masterGain && audioCtx) {
+          masterGain.gain.setValueAtTime(currentGainValue(), audioCtx.currentTime);
+        }
+        if (customAudioEl) {
+          customAudioEl.volume = isMusicMuted ? 0 : Number(audioVolume.value) / 100;
+        }
+        updateAudioUI();
+      });
+
+      updateAudioUI();
+
+      /* -------------------------------------------------------------------
+       * 12. Keyboard Shortcuts & Page Visibility Optimization
+       * ------------------------------------------------------------------- */
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (lightboxModal.classList.contains('is-open')) closeLightbox();
+          else if (installModal.classList.contains('is-open')) closeInstallGuide();
+          else if (audioPanel.classList.contains('is-open')) closeAudioPanel();
+        } else if (lightboxModal.classList.contains('is-open')) {
+          if (e.key === 'ArrowRight') stepLightbox(1);
+          if (e.key === 'ArrowLeft') stepLightbox(-1);
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          if (!ambientRaf) ambientRaf = requestAnimationFrame(tickAmbient);
+          if (currentView === 'surprise' && !finaleRaf) startFinaleLoop();
+        }
+      });
+
+      /* -------------------------------------------------------------------
+       * 13. Service Worker Registration (Offline Caching & Safe Updates)
+       * ------------------------------------------------------------------- */
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js', { scope: '/' })
+            .then((reg) => {
+              reg.addEventListener('updatefound', () => {
+                const newWorker = reg.installing;
+                if (!newWorker) return;
+                newWorker.addEventListener('statechange', () => {
+                  if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                    newWorker.postMessage({ type: 'SKIP_WAITING' });
+                  }
+                });
+              });
+            })
+            .catch(() => { /* silently handle if restricted by preview environment */ });
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 14. App Shortcut Deep-Link Handling (e.g. /#wishes, /#memories)
+       * ------------------------------------------------------------------- */
+      const initialHash = (location.hash || '').replace('#', '').toLowerCase();
+      if (['wishes', 'memories', 'surprise'].includes(initialHash) && isStandaloneMode()) {
+        enterApp({ instant: true, targetView: initialHash });
+      }
+    })();
+  </script>
+</body>
+</html>
